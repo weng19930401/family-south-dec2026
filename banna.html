@@ -4,62 +4,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>西双版纳 九日手册</title>
 <style>
-@page { size: A4; margin: 11mm 12mm 13mm; }
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif; color: #1c1917; background: #fff; font-size: 10.5pt; line-height: 1.45; }
-h1, h2, h3, .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; }
-.sheet { break-after: page; page-break-after: always; min-height: 265mm; position: relative; padding-bottom: 8mm; }
+body {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  color: #162824; background: #f3efe4;
+  font-size: 10.2pt; line-height: 1.48;
+}
+h1, h2, h3, .sans, time, .stat b, .metrics b, .kicker, footer.ft, th, .chips span {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+}
+.sheet {
+  width: 210mm; height: 297mm; overflow: hidden;
+  padding: 13mm 15mm 11mm;
+  display: flex; flex-direction: column;
+  break-after: page; page-break-after: always;
+  background: #f3efe4; color: #162824;
+  position: relative;
+}
 .sheet:last-child { break-after: auto; }
-.kicker { letter-spacing: .22em; font-size: 8.5pt; color: #78716c; margin: 0 0 4px; font-family: "PingFang SC", sans-serif; }
-h2 { font-size: 16pt; margin: 0 0 8px; font-weight: 650; }
-h3 { font-size: 11.5pt; margin: 10px 0 4px; }
-p { margin: 0 0 6px; }
-.cover { background: #1c1917; color: #faf7f2; min-height: 273mm; margin: -11mm -12mm -13mm; padding: 18mm 16mm; }
-.cover .kicker { color: #d6d3d1; }
-.cover h1 { font-size: 32pt; line-height: 1.15; margin: 8px 0 6px; font-weight: 650; }
-.lede { font-size: 12pt; margin: 0 0 14px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 14px; }
-.stat { border: 1px solid rgba(250,247,242,.35); padding: 8px; }
-.stat b { display: block; font-size: 14pt; font-family: "PingFang SC", sans-serif; }
-.stat span { font-size: 8.5pt; color: #e7e5e4; }
-.premise { font-size: 10pt; }
-.meta { margin-top: 16px; font-size: 10pt; color: #e7e5e4; }
-ol.toc { columns: 2; font-size: 10pt; padding-left: 1.2em; }
-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 8px; }
-th, td { border-bottom: 1px solid #e7e5e4; text-align: left; vertical-align: top; padding: 4px 5px 4px 0; }
-th { font-family: "PingFang SC", sans-serif; font-weight: 600; color: #44403c; }
-.timeline { list-style: none; padding: 0; margin: 6px 0; }
-.timeline li { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding: 3px 0; border-top: 1px solid #f5f5f4; }
-.timeline time { font-family: "PingFang SC", sans-serif; font-weight: 600; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-.box { background: #faf7f2; padding: 8px 10px; }
-.warn { background: #fef3c7; padding: 8px 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
-.chips span { border: 1px solid #d6d3d1; border-radius: 99px; padding: 1px 8px; font-size: 8.5pt; font-family: "PingFang SC", sans-serif; }
-.metrics { display: flex; gap: 14px; margin: 4px 0 8px; font-family: "PingFang SC", sans-serif; }
-.metrics b { font-size: 16pt; display: block; }
-.metrics span { font-size: 8pt; color: #78716c; }
-footer.ft { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 8pt; color: #a8a29e; font-family: "PingFang SC", sans-serif; }
-svg.map { width: 100%; height: auto; background: #f5f5f4; }
+.kicker { letter-spacing: .18em; font-size: 8pt; color: #5c675f; margin: 0 0 6px; }
+h2 { font-size: 18pt; line-height: 1.25; margin: 0 0 2px; font-weight: 650; letter-spacing: .01em; }
+.sub { margin: 0 0 8px; color: #5c675f; font-size: 10pt; }
+h3 { font-size: 11pt; margin: 9px 0 3px; font-weight: 650; }
+p { margin: 0 0 5px; }
+.cover {
+  background: #162824; color: #f3efe4;
+  padding: 16mm 16mm 12mm;
+}
+.cover .kicker { color: rgba(244,240,230,.72); }
+.cover h1 { font-size: 32pt; line-height: 1.12; margin: 10px 0 8px; font-weight: 640; color: #f3efe4; }
+.cover .lede { font-size: 13pt; line-height: 1.45; margin: 0 0 14px; color: rgba(244,240,230,.92); }
+.when { color: #d7a15a; font-family: "PingFang SC", sans-serif; font-weight: 650; font-size: 12.5pt; letter-spacing: .04em; margin: 0 0 10px; }
+.bar { display: flex; height: 7px; gap: 3px; margin: 0 0 14px; }
+.bar i { flex: 1; display: block; }
+.bar i:nth-child(1){background:#2c6b4a}.bar i:nth-child(2){background:#3d7d52}.bar i:nth-child(3){background:#6d8f45}.bar i:nth-child(4){background:#d08a3a}.bar i:nth-child(5){background:#3e7268}.bar i:nth-child(6){background:#3a6278}.bar i:nth-child(7){background:#3e5670}.bar i:nth-child(8){background:#4a4e68}.bar i:nth-child(9){background:#6a5348}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 4px 0 14px; border-top: 1px solid rgba(244,240,230,.28); border-bottom: 1px solid rgba(244,240,230,.28); }
+.stat { padding: 10px 8px 10px 0; }
+.stat + .stat { border-left: 1px solid rgba(244,240,230,.22); padding-left: 12px; }
+.stat b { display: block; font-size: 16pt; font-weight: 650; line-height: 1.15; }
+.stat span { display: block; margin-top: 3px; font-size: 8pt; color: rgba(244,240,230,.78); font-family: "PingFang SC", sans-serif; }
+.band { background: #8d4034; color: #fffaf6; padding: 9px 12px; font-size: 10pt; line-height: 1.5; margin: 0 0 12px; }
+.band b { display: block; font-family: "PingFang SC", sans-serif; letter-spacing: .12em; font-size: 8pt; margin-bottom: 3px; }
+.cover .meta { margin: 0; font-size: 9.5pt; color: rgba(244,240,230,.84); line-height: 1.55; }
+.spacer { flex: 1; }
+.tocline { margin: 0; font-family: "PingFang SC", sans-serif; font-size: 8pt; letter-spacing: .04em; color: rgba(244,240,230,.78); line-height: 1.7; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 8px; }
+th, td { text-align: left; vertical-align: top; padding: 4px 6px; }
+thead th { background: #162824; color: #f3efe4; font-weight: 600; }
+td { border-bottom: 1px solid #e3d9c6; }
+tbody tr:nth-child(odd) td { background: rgba(255,253,248,.55); }
+.timeline { list-style: none; padding: 2px 2px 2px 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 4px 0; border-top: 1px solid #e3d9c6; }
+.timeline li:first-child { border-top: 0; }
+.timeline time { font-weight: 650; color: #2c6b4a; font-variant-numeric: tabular-nums; }
+.card { background: #fffdf8; border: 1px solid #e3d9c6; padding: 4px 10px 6px; margin: 0 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.box { background: #fffdf8; border: 1px solid #e3d9c6; padding: 8px 10px; }
+.warn { background: #fffdf8; border-left: 3.5px solid #8d4034; padding: 7px 10px; margin-top: 6px; font-size: 9.6pt; }
+.warn b { color: #8d4034; font-family: "PingFang SC", sans-serif; }
+.metrics { display: flex; gap: 0; margin: 2px 0 8px; font-family: "PingFang SC", sans-serif; }
+.metrics div { padding: 0 14px 0 0; margin-right: 14px; border-right: 1px solid #e3d9c6; }
+.metrics div:last-child { border-right: 0; }
+.metrics b { font-size: 15pt; display: block; line-height: 1.1; font-weight: 650; }
+.metrics span { font-size: 8pt; color: #5c675f; }
+.route { width: 100%; height: auto; margin: 2px 0 4px; }
+footer.ft {
+  margin-top: auto; display: flex; justify-content: space-between;
+  font-size: 8pt; color: #5c675f; border-top: 1px solid #e3d9c6; padding-top: 4px;
+}
+.cover footer.ft { display: none; }
+svg.map { width: 100%; height: auto; background: #fffdf8; border: 1px solid #e3d9c6; }
+.legend { font-family: "PingFang SC", sans-serif; font-size: 8pt; color: #5c675f; margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 18px; height: 3px; background: #2c6b4a; margin: 0 4px 2px 8px; vertical-align: middle; }
+.legend i.ice { background: transparent; border-top: 2px dashed #8d4034; height: 0; }
 ul.clean { margin: 4px 0 8px; padding-left: 1.1em; }
 ul.clean li { margin: 0 0 3px; }
-.check { font-size: 9.5pt; }
+.check { font-size: 9.2pt; }
 a { color: inherit; }
+@media screen {
+  html { background: #cfc6b8; }
+  body { background: transparent; }
+  .sheet { margin: 16px auto; box-shadow: 0 12px 32px rgba(40, 32, 24, .18); }
+}
+@media print {
+  html, body { background: #fff; }
+  .sheet { margin: 0; box-shadow: none; }
+}
 </style>
 </head><body>
 <section class="sheet cover">
 <p class="kicker">FAMILY TRIP HANDBOOK · 2026 WINTER · 2026.12.10 核对</p>
 <h1>西双版纳 九日手册</h1>
 <p class="lede">自驾到景洪 · 返程经临沧、宜宾<br>植物园只玩 22 日 · 不走去过的城市</p>
+<p class="when">2026.12.19 周六 — 12.27 周日（9 天）</p>
+<div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="stats"><div class="stat"><b>9 天</b><span>12/19–12/27</span></div><div class="stat"><b>3316 km</b><span>含植物园来回</span></div><div class="stat"><b>约 1980 m</b><span>大理只住一夜</span></div><div class="stat"><b>26/14℃</b><span>景洪 22 日趋势</span></div></div>
-<p class="premise">本方案三条前提：① 返程经临沧、大理、西昌、宜宾，不进普洱、玉溪、昆明、贵阳；② 景洪只完整玩 22 日，23 日离开，27 日到家；③ 不去 3000 米以上。大理约 1980 米只住一夜。</p>
+<div class="band"><b>三条前提</b>本方案三条前提：① 返程经临沧、大理、西昌、宜宾，不进普洱、玉溪、昆明、贵阳；② 景洪只完整玩 22 日，23 日离开，27 日到家；③ 不去 3000 米以上。大理约 1980 米只住一夜。</div>
 <p class="meta">出发：重庆城区 · 纯电约 430 km · 2 大 1 小（2 岁）· 2026.12.19–12.27 · 住宿到店筛选</p>
-<ol class="toc"><li>02 行前必读</li><li>03 地图与总表</li><li>04–12 每日 D1–D9</li><li>13 装备</li><li>14 衣物</li><li>15 充电</li><li>16 住宿</li><li>17 餐饮</li><li>18 费用</li><li>19 应急</li></ol>
+<div class="spacer"></div>
+<p class="tocline">02 行前必读　03 地图与总表　04–12 每日　13 装备　14 衣物　15 充电　16 住宿　17 餐饮　18 费用　19 应急</p>
 </section><section class="sheet">
 <p class="kicker">行前必读 01</p>
 <h2>先读这一页</h2>
-
+<div class="body">
 <p>两位司机，2 岁宝宝，纯电车。景洪 22 日的趋势预报大约 26/14℃。去程仍走 G75、G60、G8511，在贵阳和昆明各住一夜。返程改道，不再进已经去过的城市。</p>
 <div class="box"><b>三条已经定下的事。</b>
 <p>1. 返程从景洪向西，经勐海、临沧、大理、攀枝花、西昌、宜宾回家。不进普洱、墨江、元江、玉溪、昆明、曲靖、安顺、贵阳、遵义。</p>
@@ -68,62 +117,62 @@ a { color: inherit; }
 <h3>为什么不原路返回</h3>
 <p>景洪往北能在三天内开回重庆的，只有昆磨高速，普洱、元江、玉溪、昆明都在上面。东边绕绿春、文山再进贵州，要经过毕节；中国天气网 12 月 10 日，毕节 24 日是阴转雨夹雪、2/−2℃。西边这几座城市，到 24 日的预报没有雪。难的是路还没修完：勐海到澜沧的孟勐高速未通车，临沧到大理中间约 187 公里仍走 G214。</p>
 <h3>出发前倒计时</h3>
-<table><thead><tr><th>时间</th><th>要做的事</th></tr></thead><tbody><tr><td>12/12 前</td><td>确认两位司机。防滑链试装。贵阳到昆明按六五折，国道按 150–180 公里一充。</td></tr><tr><td>12/16 前</td><td>App 看贵阳—曲靖、玉溪—普洱、大理—攀枝花、西昌—宜宾有没有桩。景洪酒店问停车。</td></tr><tr><td>12/17 早</td><td>重看贵阳、昆明短期预报。雨夹雪管制就准备取消植物园。</td></tr><tr><td>12/23 早</td><td>看临沧到大理的雾。G214 只在白天过。</td></tr><tr><td>12/26 早</td><td>看西昌以北。高山管制就住西昌，28 日到家。</td></tr></tbody></table><p class='check'>□ 厚外套给昆明、大理、西昌　□ 景洪薄外套、帽子、驱蚊　□ 纸尿裤 60 片，22 日在景洪补够　□ 安全座椅不穿厚羽绒　□ 身份证和户口本</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>行前必读 01</span></footer>
+<table><thead><tr><th>时间</th><th>要做的事</th></tr></thead><tbody><tr><td>12/12 前</td><td>确认两位司机。防滑链试装。贵阳到昆明按六五折，国道按 150–180 公里一充。</td></tr><tr><td>12/16 前</td><td>App 看贵阳—曲靖、玉溪—普洱、大理—攀枝花、西昌—宜宾有没有桩。景洪酒店问停车。</td></tr><tr><td>12/17 早</td><td>重看贵阳、昆明短期预报。雨夹雪管制就准备取消植物园。</td></tr><tr><td>12/23 早</td><td>看临沧到大理的雾。G214 只在白天过。</td></tr><tr><td>12/26 早</td><td>看西昌以北。高山管制就住西昌，28 日到家。</td></tr></tbody></table><p class='check'>□ 厚外套给昆明、大理、西昌　□ 景洪薄外套、帽子、驱蚊　□ 纸尿裤 60 片，22 日在景洪补够　□ 安全座椅不穿厚羽绒　□ 身份证和户口本</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>行前必读 01</span><span>02</span></footer>
 </section><section class="sheet">
 <p class="kicker">地图与总表 02</p>
 <h2>全程怎么走</h2>
-<svg class="map" viewBox="0 0 560 290" role="img"><line x1="486.9" y1="32.5" x2="497.7" y2="121.8" stroke="#0f766e" stroke-width="2.5"/><line x1="497.7" y1="121.8" x2="236.2" y2="172.8" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="236.2" y1="172.8" x2="99.4" y2="258.8" stroke="#0f766e" stroke-width="2.5"/><line x1="99.4" y1="258.8" x2="130.4" y2="261.5" stroke="#0f766e" stroke-width="2.5"/><line x1="99.4" y1="258.8" x2="75.8" y2="260.3" stroke="#0f766e" stroke-width="2.5"/><line x1="75.8" y1="260.3" x2="51.6" y2="202.8" stroke="#0f766e" stroke-width="2.5"/><line x1="51.6" y1="202.8" x2="63.7" y2="150.9" stroke="#0f766e" stroke-width="2.5"/><line x1="63.7" y1="150.9" x2="161.4" y2="121.8" stroke="#0f766e" stroke-width="2.5"/><line x1="161.4" y1="121.8" x2="197.8" y2="82.3" stroke="#0f766e" stroke-width="2.5"/><line x1="197.8" y1="82.3" x2="358.2" y2="56.8" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="358.2" y1="56.8" x2="486.9" y2="32.5" stroke="#0f766e" stroke-width="2.5"/><circle cx="486.9" cy="32.5" r="4" fill="#b45309"/><text x="408.9" y="30.5" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">重庆城区</text><circle cx="358.2" cy="56.8" r="4" fill="#b45309"/><text x="338.2" y="46.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">宜宾</text><circle cx="197.8" cy="82.3" r="4" fill="#b45309"/><text x="161.8" y="96.3" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">西昌</text><circle cx="161.4" cy="121.8" r="4" fill="#b45309"/><text x="169.4" y="133.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">攀枝花</text><circle cx="63.7" cy="150.9" r="4" fill="#b45309"/><text x="27.700000000000003" y="142.9" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">大理</text><circle cx="497.7" cy="121.8" r="4" fill="#b45309"/><text x="505.7" y="135.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">贵阳</text><circle cx="236.2" cy="172.8" r="4" fill="#b45309"/><text x="244.2" y="162.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">昆明</text><circle cx="51.6" cy="202.8" r="4" fill="#b45309"/><text x="11.600000000000001" y="206.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">临沧</text><circle cx="99.4" cy="258.8" r="4" fill="#b45309"/><text x="107.4" y="272.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">景洪</text><circle cx="75.8" cy="260.3" r="4" fill="#b45309"/><text x="35.8" y="272.3" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">勐海</text><circle cx="130.4" cy="261.5" r="4" fill="#b45309"/><text x="138.4" y="253.5" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">植物园</text></svg><table><thead><tr><th>日</th><th>日期</th><th>方式</th><th>路线</th><th>里程</th><th>过夜</th></tr></thead><tbody><tr><td>D1</td><td>12/19 六</td><td>自驾</td><td>重庆城区 → 贵阳</td><td>381 km</td><td>贵阳南</td></tr><tr><td>D2</td><td>12/20 日</td><td>自驾</td><td>贵阳 → 昆明，三次补电</td><td>516 km</td><td>昆明南</td></tr><tr><td>D3</td><td>12/21 一</td><td>自驾</td><td>昆明 → 景洪，元江、普洱补电</td><td>513 km</td><td>景洪</td></tr><tr><td>D4</td><td>12/22 二</td><td>当地</td><td>植物园西区，晚上充满电</td><td>134 km</td><td>景洪</td></tr><tr><td>D5</td><td>12/23 三</td><td>自驾</td><td>景洪 → 临沧，不回普洱</td><td>391 km</td><td>临沧</td></tr><tr><td>D6</td><td>12/24 四</td><td>自驾</td><td>临沧 → 大理，G214 过山</td><td>278 km</td><td>大理下关</td></tr><tr><td>D7</td><td>12/25 五</td><td>自驾</td><td>大理 → 西昌，攀枝花必充</td><td>455 km</td><td>西昌</td></tr><tr><td>D8</td><td>12/26 六</td><td>自驾</td><td>西昌 → 宜宾，看高山</td><td>400 km</td><td>宜宾</td></tr><tr><td>D9</td><td>12/27 日</td><td>自驾</td><td>宜宾 → 重庆城区</td><td>248 km</td><td>家</td></tr></tbody></table><p>去程是贵阳、昆明、景洪。返程是临沧、大理、西昌、宜宾。蓝虚线是结冰风险：去程贵阳—昆明，返程西昌—宜宾，按预报和地形判断，不是已发布封路。临沧到大理画的是实线，但中间约 187 公里还是 G214，高速没通。公开地图只标重庆城区。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>地图与总表 02</span></footer>
+<div class="body"><svg class="map" viewBox="0 0 680 390" role="img"><line x1="24" y1="94.8" x2="664" y2="94.8" stroke="#e7e0d2" stroke-width="1"/><line x1="24" y1="161.6" x2="664" y2="161.6" stroke="#e7e0d2" stroke-width="1"/><line x1="24" y1="228.4" x2="664" y2="228.4" stroke="#e7e0d2" stroke-width="1"/><line x1="24" y1="295.2" x2="664" y2="295.2" stroke="#e7e0d2" stroke-width="1"/><line x1="577.6" y1="49.3" x2="589.9" y2="164.5" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="589.9" y1="164.5" x2="290.2" y2="230.2" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="290.2" y1="230.2" x2="133.3" y2="341.1" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="133.3" y1="341.1" x2="168.9" y2="344.6" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="133.3" y1="341.1" x2="106.3" y2="343.1" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="106.3" y1="343.1" x2="78.5" y2="268.8" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="78.5" y1="268.8" x2="92.4" y2="202.0" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="92.4" y1="202.0" x2="204.4" y2="164.5" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="204.4" y1="164.5" x2="246.1" y2="113.4" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="246.1" y1="113.4" x2="430.0" y2="80.6" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="430.0" y1="80.6" x2="577.6" y2="49.3" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/><line x1="577.6" y1="49.3" x2="589.9" y2="164.5" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="589.9" y1="164.5" x2="290.2" y2="230.2" stroke="#8d4034" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/><line x1="290.2" y1="230.2" x2="133.3" y2="341.1" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="133.3" y1="341.1" x2="168.9" y2="344.6" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="133.3" y1="341.1" x2="106.3" y2="343.1" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="106.3" y1="343.1" x2="78.5" y2="268.8" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="78.5" y1="268.8" x2="92.4" y2="202.0" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="92.4" y1="202.0" x2="204.4" y2="164.5" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="204.4" y1="164.5" x2="246.1" y2="113.4" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><line x1="246.1" y1="113.4" x2="430.0" y2="80.6" stroke="#8d4034" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/><line x1="430.0" y1="80.6" x2="577.6" y2="49.3" stroke="#2c6b4a" stroke-width="2.6" stroke-linecap="round"/><circle cx="577.6" cy="49.3" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="519.4" y="34.3" width="60" height="16" fill="#fffdf8" opacity="0.92"/><text x="521.4" y="47.3" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">重庆城区</text><circle cx="430.0" cy="80.6" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="413.6" y="57.6" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="415.6" y="70.6" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">宜宾</text><circle cx="246.1" cy="113.4" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="218.2" y="114.4" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="220.2" y="127.4" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">西昌</text><circle cx="204.4" cy="164.5" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="208.2" y="163.5" width="47" height="16" fill="#fffdf8" opacity="0.92"/><text x="210.2" y="176.5" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">攀枝花</text><circle cx="92.4" cy="202.0" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="64.5" y="181.0" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="66.5" y="194.0" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">大理</text><circle cx="589.9" cy="164.5" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="593.7" y="165.5" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="595.7" y="178.5" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">贵阳</text><circle cx="290.2" cy="230.2" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="293.9" y="207.2" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="295.9" y="220.2" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">昆明</text><circle cx="78.5" cy="268.8" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="47.7" y="259.8" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="49.7" y="272.8" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">临沧</text><circle cx="133.3" cy="341.1" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="137.1" y="342.1" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="139.1" y="355.1" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">景洪</text><circle cx="106.3" cy="343.1" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="75.5" y="342.1" width="36" height="16" fill="#fffdf8" opacity="0.92"/><text x="77.5" y="355.1" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">勐海</text><circle cx="168.9" cy="344.6" r="5.5" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><rect x="172.6" y="323.6" width="47" height="16" fill="#fffdf8" opacity="0.92"/><text x="174.6" y="336.6" font-size="12" font-family="PingFang SC, sans-serif" fill="#162824">植物园</text><text x="652" y="22" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">北</text></svg><p class="legend"><i></i>行车　　<i class="ice"></i>结冰风险，不是封路令</p><table><thead><tr><th>日</th><th>日期</th><th>方式</th><th>路线</th><th>里程</th><th>过夜</th></tr></thead><tbody><tr><td>D1</td><td>12/19 六</td><td>自驾</td><td>重庆城区 → 贵阳</td><td>381 km</td><td>贵阳南</td></tr><tr><td>D2</td><td>12/20 日</td><td>自驾</td><td>贵阳 → 昆明，三次补电</td><td>516 km</td><td>昆明南</td></tr><tr><td>D3</td><td>12/21 一</td><td>自驾</td><td>昆明 → 景洪，元江、普洱补电</td><td>513 km</td><td>景洪</td></tr><tr><td>D4</td><td>12/22 二</td><td>当地</td><td>植物园西区，晚上充满电</td><td>134 km</td><td>景洪</td></tr><tr><td>D5</td><td>12/23 三</td><td>自驾</td><td>景洪 → 临沧，不回普洱</td><td>391 km</td><td>临沧</td></tr><tr><td>D6</td><td>12/24 四</td><td>自驾</td><td>临沧 → 大理，G214 过山</td><td>278 km</td><td>大理下关</td></tr><tr><td>D7</td><td>12/25 五</td><td>自驾</td><td>大理 → 西昌，攀枝花必充</td><td>455 km</td><td>西昌</td></tr><tr><td>D8</td><td>12/26 六</td><td>自驾</td><td>西昌 → 宜宾，看高山</td><td>400 km</td><td>宜宾</td></tr><tr><td>D9</td><td>12/27 日</td><td>自驾</td><td>宜宾 → 重庆城区</td><td>248 km</td><td>家</td></tr></tbody></table><p>去程是贵阳、昆明、景洪。返程是临沧、大理、西昌、宜宾。图上的虚线是结冰风险：去程贵阳—昆明，返程西昌—宜宾，按预报和地形判断，不是已发布封路。临沧到大理画的是实线，但中间约 187 公里还是 G214，高速没通。公开地图只标重庆城区。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>地图与总表 02</span><span>03</span></footer>
 </section><section class="sheet">
 <p class="kicker">D1 · 12/19 周六</p>
-<h2>重庆城区 → 贵阳 · 纯过夜</h2>
-<div class="chips"><span>重庆城区</span><span>G75</span><span>遵义补电</span><span>贵阳南</span></div><div class="metrics"><div><b>381</b><span>公里</span></div><div><b>4 h 20</b><span>净驾驶</span></div><div><b>约 1100</b><span>贵阳海拔 m</span></div></div><ol class="timeline"><li><time>07:00</time><span>家里煮面、换尿布。胎压、玻璃水、防滑链。这一晚贵阳夜间 0℃，厚外套放在随手能拿到的地方。</span></li><li><time>07:30</time><span>上 G75。</span></li><li><time>11:00</time><span>遵义补电到 85%，午饭，换尿布，宝宝活动，换司机。电量 40% 就提前进服务区。</span></li><li><time>16:00</time><span>贵阳南侧入住，要靠近第二天往昆明的 G60，而不是往都匀的出口。</span></li><li><time>18:30</time><span>粥或软面，早睡。不游黔灵山。</span></li></ol><h3>和北海版的差别</h3><p>第一晚同是贵阳，但酒店要靠西边、方便上 G60 去昆明。明天是雨夹雪风险日，今晚就把链放在后备箱最外面。</p><h3>天气</h3><p>重庆阴 9/3℃，贵阳阴 9/0℃。第 8–15 天客观预报，未经订正。</p><div class="warn"><b>今天的停法。</b> 高速没开就在重庆等。不要为了赶昆明连夜开。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D1 · 12/19 周六</span></footer>
+<h2>重庆城区 → 贵阳</h2><p class="sub">纯过夜</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">重庆城区</text><text x="193.0" y="64" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="#5c675f">G75</text><circle cx="350.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="350.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">遵义补电</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">贵阳南</text></svg><div class="metrics"><div><b>381</b><span>公里</span></div><div><b>4 h 20</b><span>净驾驶</span></div><div><b>约 1100</b><span>贵阳海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:00</time><span>家里煮面、换尿布。胎压、玻璃水、防滑链。这一晚贵阳夜间 0℃，厚外套放在随手能拿到的地方。</span></li><li><time>07:30</time><span>上 G75。</span></li><li><time>11:00</time><span>遵义补电到 85%，午饭，换尿布，宝宝活动，换司机。电量 40% 就提前进服务区。</span></li><li><time>16:00</time><span>贵阳南侧入住，要靠近第二天往昆明的 G60，而不是往都匀的出口。</span></li><li><time>18:30</time><span>粥或软面，早睡。不游黔灵山。</span></li></ol></div><h3>和北海版的差别</h3><p>第一晚同是贵阳，但酒店要靠西边、方便上 G60 去昆明。明天是雨夹雪风险日，今晚就把链放在后备箱最外面。</p><h3>天气</h3><p>重庆阴 9/3℃，贵阳阴 9/0℃。第 8–15 天客观预报，未经订正。</p><div class="warn"><b>今天的停法</b> 高速没开就在重庆等。不要为了赶昆明连夜开。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D1 · 12/19 周六</span><span>04</span></footer>
 </section><section class="sheet">
 <p class="kicker">D2 · 12/20 周日</p>
-<h2>贵阳 → 昆明 · 高原长日</h2>
-<div class="chips"><span>贵阳</span><span>安顺后补电</span><span>再补一次</span><span>曲靖</span><span>昆明南</span></div><div class="metrics"><div><b>516</b><span>公里</span></div><div><b>5 h 50</b><span>净驾驶</span></div><div><b>约 1890</b><span>昆明海拔 m</span></div></div><ol class="timeline"><li><time>07:00</time><span>看贵州交警。贵阳预报阴转雨夹雪就先不要上 G60。确认开放再出发。</span></li><li><time>09:30</time><span>安顺以西大约 160 公里处第一次补电。贵阳到安顺只有约 93 公里，太早，不要在这里把电充满就算完成。</span></li><li><time>12:30</time><span>第二次补电，同时午饭、换尿布、换司机。</span></li><li><time>15:00</time><span>曲靖第三次确认电量。贵阳到曲靖约 380 公里，曲靖到昆明约 142 公里。</span></li><li><time>17:30</time><span>到昆明南或呈贡，靠近第二天往玉溪的出口。厚外套下车就穿上。</span></li></ol><h3>怎么走</h3><p>G60 沪昆高速。全程高速，城区只在贵阳出发和昆明到达。没有查到这段既定施工分流。</p><h3>充电为什么要三次</h3><p>这一段按高原六五折。430 公里的六五折，从 90% 用到 30%，大约只够 160–170 公里。516 公里需要三次，不能按北海那种 240 公里一充。</p><h3>住</h3><p>昆明南连锁家庭房，预算 220–400 元。只住一夜。海拔约 1890 米，低于 3000 米，但夜间预报 3℃，宝宝可能睡得浅。房间要暖气。</p><h3>天气和冰</h3><p>贵阳阴转雨夹雪 7/0℃。曲靖阴 19/4℃，西南风 4–5 级。昆明多云转阴 18/3℃。结冰风险在贵阳这一头，不是昆明城区气温本身。没有查到当天封路令。</p><div class="warn"><b>今天的停法。</b> 上午管制或桥面发亮：住贵阳。22 日晚上才到景洪的话，植物园取消，23 日仍出发，27 日还能回家。20 日和 21 日都停在高原，就改 28 日到家。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D2 · 12/20 周日</span></footer>
+<h2>贵阳 → 昆明</h2><p class="sub">高原长日</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">贵阳</text><circle cx="193.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="193.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">安顺后补电</text><circle cx="350.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="350.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">再补一次</text><circle cx="507.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="507.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">曲靖</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">昆明南</text></svg><div class="metrics"><div><b>516</b><span>公里</span></div><div><b>5 h 50</b><span>净驾驶</span></div><div><b>约 1890</b><span>昆明海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:00</time><span>看贵州交警。贵阳预报阴转雨夹雪就先不要上 G60。确认开放再出发。</span></li><li><time>09:30</time><span>安顺以西大约 160 公里处第一次补电。贵阳到安顺只有约 93 公里，太早，不要在这里把电充满就算完成。</span></li><li><time>12:30</time><span>第二次补电，同时午饭、换尿布、换司机。</span></li><li><time>15:00</time><span>曲靖第三次确认电量。贵阳到曲靖约 380 公里，曲靖到昆明约 142 公里。</span></li><li><time>17:30</time><span>到昆明南或呈贡，靠近第二天往玉溪的出口。厚外套下车就穿上。</span></li></ol></div><h3>怎么走</h3><p>G60 沪昆高速。全程高速，城区只在贵阳出发和昆明到达。没有查到这段既定施工分流。</p><h3>充电为什么要三次</h3><p>这一段按高原六五折。430 公里的六五折，从 90% 用到 30%，大约只够 160–170 公里。516 公里需要三次，不能按北海那种 240 公里一充。</p><h3>住</h3><p>昆明南连锁家庭房，预算 220–400 元。只住一夜。海拔约 1890 米，低于 3000 米，但夜间预报 3℃，宝宝可能睡得浅。房间要暖气。</p><h3>天气和冰</h3><p>贵阳阴转雨夹雪 7/0℃。曲靖阴 19/4℃，西南风 4–5 级。昆明多云转阴 18/3℃。结冰风险在贵阳这一头，不是昆明城区气温本身。没有查到当天封路令。</p><div class="warn"><b>今天的停法</b> 上午管制或桥面发亮：住贵阳。22 日晚上才到景洪的话，植物园取消，23 日仍出发，27 日还能回家。20 日和 21 日都停在高原，就改 28 日到家。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D2 · 12/20 周日</span><span>05</span></footer>
 </section><section class="sheet">
 <p class="kicker">D3 · 12/21 周一</p>
-<h2>昆明 → 景洪 · 下到热谷</h2>
-<div class="chips"><span>昆明</span><span>玉溪后补电</span><span>元江必充</span><span>普洱再确认</span><span>景洪</span></div><div class="metrics"><div><b>513</b><span>公里</span></div><div><b>5 h 50</b><span>净驾驶</span></div><div><b>约 550</b><span>景洪海拔 m</span></div></div><ol class="timeline"><li><time>07:30</time><span>昆明满电出发，上 G8511 昆磨高速。</span></li><li><time>09:30</time><span>玉溪和元江之间补第一次。玉溪距昆明只有约 74 公里，太早，不能当作唯一一充。</span></li><li><time>11:30</time><span>元江必充，午饭，换尿布。昆明到元江约 206 公里，这一段仍按高原折减。</span></li><li><time>14:30</time><span>普洱再确认电量。元江到普洱约 216 公里。普洱之后到景洪约 121 公里，是下坡。</span></li><li><time>17:30</time><span>到景洪。住告庄或澜沧江边，能停车、能推车。当晚只入住。</span></li></ol><h3>怎么走</h3><p>G8511 经玉溪、元江、墨江、普洱到景洪。元江是热谷，过了这里才按七五折。</p><h3>住和吃</h3><p>告庄是平地步行区，适合推车，不住景洪老城深处。预算 250–450 元。晚饭买清汤米线或自己煮面。酸辣的只给成人。</p><h3>天气</h3><p>昆明阴 18/5℃。普洱阴 21/10℃。景洪阴 28/14℃。这一天结束时才真正暖和。</p><div class="warn"><b>今天的停法。</b> 下午 3 点还在普洱，就住普洱。22 日上午再到景洪，植物园改成江边短走，23 日仍离开。返程不回普洱。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D3 · 12/21 周一</span></footer>
+<h2>昆明 → 景洪</h2><p class="sub">下到热谷</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">昆明</text><circle cx="193.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="193.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">玉溪后补电</text><circle cx="350.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="350.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">元江必充</text><circle cx="507.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="507.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">普洱再确认</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">景洪</text></svg><div class="metrics"><div><b>513</b><span>公里</span></div><div><b>5 h 50</b><span>净驾驶</span></div><div><b>约 550</b><span>景洪海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:30</time><span>昆明满电出发，上 G8511 昆磨高速。</span></li><li><time>09:30</time><span>玉溪和元江之间补第一次。玉溪距昆明只有约 74 公里，太早，不能当作唯一一充。</span></li><li><time>11:30</time><span>元江必充，午饭，换尿布。昆明到元江约 206 公里，这一段仍按高原折减。</span></li><li><time>14:30</time><span>普洱再确认电量。元江到普洱约 216 公里。普洱之后到景洪约 121 公里，是下坡。</span></li><li><time>17:30</time><span>到景洪。住告庄或澜沧江边，能停车、能推车。当晚只入住。</span></li></ol></div><h3>怎么走</h3><p>G8511 经玉溪、元江、墨江、普洱到景洪。元江是热谷，过了这里才按七五折。</p><h3>住和吃</h3><p>告庄是平地步行区，适合推车，不住景洪老城深处。预算 250–450 元。晚饭买清汤米线或自己煮面。酸辣的只给成人。</p><h3>天气</h3><p>昆明阴 18/5℃。普洱阴 21/10℃。景洪阴 28/14℃。这一天结束时才真正暖和。</p><div class="warn"><b>今天的停法</b> 下午 3 点还在普洱，就住普洱。22 日上午再到景洪，植物园改成江边短走，23 日仍离开。返程不回普洱。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D3 · 12/21 周一</span><span>06</span></footer>
 </section><section class="sheet">
 <p class="kicker">D4 · 12/22 周二</p>
-<h2>景洪 · 植物园西区，当晚充满电</h2>
-<div class="chips"><span>西门</span><span>西区游览车</span><span>江边可删</span><span>充到 90%</span></div><div class="metrics"><div><b>134</b><span>植物园来回公里</span></div><div><b>西区</b><span>不进东区</span></div><div><b>26/14℃</b><span>趋势预报</span></div></div><ol class="timeline"><li><time>08:00</time><span>导航中国科学院西双版纳热带植物园西门。不要停在还要再换乘的游客中心。</span></li><li><time>09:00</time><span>入园。只买西区游览车。荫生、水生、棕榈、榕树这几段下车短走，累了就回车上。</span></li><li><time>12:30</time><span>出园，回酒店午饭、午睡。</span></li><li><time>16:00</time><span>宝宝有精神，就在告庄或澜沧江边走 20–30 分钟。然后把电充到 85%–90%。</span></li><li><time>19:00</time><span>早睡。明天离开景洪，纸尿裤和面条今天补够。</span></li></ol><h3>景区规则</h3><p>植物园官网写西门 8:00–18:00，吊桥入口 7:30–18:30。官网票价页写成人 80 元、西区游览车 50 元。6 周岁以下或 1.2 米以下免门票。电话 0691-8715914。车费是否也免、园路能否全程推婴儿车，当天核验。</p><h3>为什么明天就走</h3><p>返程不走昆磨高速，要绕临沧、大理，比原路多一天。23 日早上必须离开，27 日才能到家。江边可以删，植物园不顺就改成江边，也不影响出发。</p><h3>不排的地方</h3><p>野象谷、原始森林公园、望天树、东区雨林都不去。东区要步行大约两个半小时。</p><div class="warn"><b>今天的停法。</b> 宝宝不愿意坐游览车，就看西门附近一段然后返回。今晚必须把电充满。充不满，23 日早起先充，最晚 8:30 走。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D4 · 12/22 周二</span></footer>
+<h2>景洪</h2><p class="sub">植物园西区，当晚充满电</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">西门</text><circle cx="245.3" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="245.3" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">西区游览车</text><circle cx="454.7" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="454.7" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">江边可删</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">充到 90%</text></svg><div class="metrics"><div><b>134</b><span>植物园来回公里</span></div><div><b>西区</b><span>不进东区</span></div><div><b>26/14℃</b><span>趋势预报</span></div></div><div class="card"><ol class="timeline"><li><time>08:00</time><span>导航中国科学院西双版纳热带植物园西门。不要停在还要再换乘的游客中心。</span></li><li><time>09:00</time><span>入园。只买西区游览车。荫生、水生、棕榈、榕树这几段下车短走，累了就回车上。</span></li><li><time>12:30</time><span>出园，回酒店午饭、午睡。</span></li><li><time>16:00</time><span>宝宝有精神，就在告庄或澜沧江边走 20–30 分钟。然后把电充到 85%–90%。</span></li><li><time>19:00</time><span>早睡。明天离开景洪，纸尿裤和面条今天补够。</span></li></ol></div><h3>景区规则</h3><p>植物园官网写西门 8:00–18:00，吊桥入口 7:30–18:30。官网票价页写成人 80 元、西区游览车 50 元。6 周岁以下或 1.2 米以下免门票。电话 0691-8715914。车费是否也免、园路能否全程推婴儿车，当天核验。</p><h3>为什么明天就走</h3><p>返程不走昆磨高速，要绕临沧、大理，比原路多一天。23 日早上必须离开，27 日才能到家。江边可以删，植物园不顺就改成江边，也不影响出发。</p><h3>不排的地方</h3><p>野象谷、原始森林公园、望天树、东区雨林都不去。东区要步行大约两个半小时。</p><div class="warn"><b>今天的停法</b> 宝宝不愿意坐游览车，就看西门附近一段然后返回。今晚必须把电充满。充不满，23 日早起先充，最晚 8:30 走。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D4 · 12/22 周二</span><span>07</span></footer>
 </section><section class="sheet">
 <p class="kicker">D5 · 12/23 周三</p>
-<h2>景洪 → 临沧 · 离开去程那条高速</h2>
-<div class="chips"><span>景洪</span><span>勐海</span><span>澜沧补电</span><span>临沧</span></div><div class="metrics"><div><b>391</b><span>公里</span></div><div><b>4 h 55</b><span>净驾驶</span></div><div><b>约 1460</b><span>临沧海拔 m</span></div></div><ol class="timeline"><li><time>07:30</time><span>景洪满电出发，先上景洪到勐海的高速。导航若指向绕回普洱，改道。</span></li><li><time>09:00</time><span>勐海补一次电、换尿布、换司机。景洪到勐海约 51 公里，这里只是确认，不当成唯一一充。</span></li><li><time>11:30</time><span>澜沧再补、午饭。勐海到澜沧约 113 公里，走 G219。孟勐高速当天还没通车，不要按高速去搜桩。</span></li><li><time>16:00</time><span>到临沧临翔。澜沧到临沧约 229 公里，后半段才有一段高速。住能停车的连锁房，晚饭煮面。</span></li></ol><h3>怎么走</h3><p>西边出景洪，经勐海、澜沧到临沧。不进普洱、墨江、元江、玉溪、昆明。景洪至勐海高速已通车；勐海至澜沧的孟勐高速，12 月 10 日隧道刚贯通、全线未通，这段按 G219 排。</p><h3>充电</h3><p>国道电耗更高，大约每 150–180 公里进一次县城桩。主充点是澜沧，临沧城区是备选。空桩待核验。到临沧留下 30%。</p><h3>住和天气</h3><p>临沧预算 180–320 元。中国天气网 12 月 23 日阴 23/6℃，第 8–15 天客观预报、未经订正。晚上 6℃，抓绒够用，厚羽绒留到大理。</p><div class="warn"><b>今天的停法。</b> 下午 2 点还在澜沧，或 G219 起雾：住澜沧。24 日再去临沧，后面每天顺延，到家改 28 日。这段国道不摸黑开。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D5 · 12/23 周三</span></footer>
+<h2>景洪 → 临沧</h2><p class="sub">离开去程那条高速</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">景洪</text><circle cx="245.3" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="245.3" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">勐海</text><circle cx="454.7" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="454.7" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">澜沧补电</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">临沧</text></svg><div class="metrics"><div><b>391</b><span>公里</span></div><div><b>4 h 55</b><span>净驾驶</span></div><div><b>约 1460</b><span>临沧海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:30</time><span>景洪满电出发，先上景洪到勐海的高速。导航若指向绕回普洱，改道。</span></li><li><time>09:00</time><span>勐海补一次电、换尿布、换司机。景洪到勐海约 51 公里，这里只是确认，不当成唯一一充。</span></li><li><time>11:30</time><span>澜沧再补、午饭。勐海到澜沧约 113 公里，走 G219。孟勐高速当天还没通车，不要按高速去搜桩。</span></li><li><time>16:00</time><span>到临沧临翔。澜沧到临沧约 229 公里，后半段才有一段高速。住能停车的连锁房，晚饭煮面。</span></li></ol></div><h3>怎么走</h3><p>西边出景洪，经勐海、澜沧到临沧。不进普洱、墨江、元江、玉溪、昆明。景洪至勐海高速已通车；勐海至澜沧的孟勐高速，12 月 10 日隧道刚贯通、全线未通，这段按 G219 排。</p><h3>充电</h3><p>国道电耗更高，大约每 150–180 公里进一次县城桩。主充点是澜沧，临沧城区是备选。空桩待核验。到临沧留下 30%。</p><h3>住和天气</h3><p>临沧预算 180–320 元。中国天气网 12 月 23 日阴 23/6℃，第 8–15 天客观预报、未经订正。晚上 6℃，抓绒够用，厚羽绒留到大理。</p><div class="warn"><b>今天的停法</b> 下午 2 点还在澜沧，或 G219 起雾：住澜沧。24 日再去临沧，后面每天顺延，到家改 28 日。这段国道不摸黑开。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D5 · 12/23 周三</span><span>08</span></footer>
 </section><section class="sheet">
 <p class="kicker">D6 · 12/24 周四</p>
-<h2>临沧 → 大理 · 未通车的那一段</h2>
-<div class="chips"><span>临沧</span><span>G214</span><span>南涧上高速</span><span>大理下关</span></div><div class="metrics"><div><b>278</b><span>公里</span></div><div><b>3 h 20</b><span>净驾驶</span></div><div><b>约 1980</b><span>下关海拔 m</span></div></div><ol class="timeline"><li><time>07:30</time><span>看云雾和 12122 再出发。这段白天走完，不赶夜路。</span></li><li><time>10:30</time><span>云县或南涧补电、换尿布、换司机。宝宝午睡不要放在翻山这一段。</span></li><li><time>14:30</time><span>南涧南上 G5612，进大理下关。不住古城，不住洱海边。</span></li><li><time>16:00</time><span>入住，问暖气。厚外套下车就穿。海拔约 1980 米，低于 3000 米，只住一夜。</span></li></ol><h3>为什么不是全程高速</h3><p>大临高速大理到南涧已经通车，约 84 公里。云县到南涧还在修，12 月 10 日无量山、大亮山隧道都没通车。这一段约 187 公里走 G214 祥临公路，二级路，弯多。两位司机轮流，只在白天过。</p><h3>玩</h3><p>不去大理古城、洱海、苍山、丽江、香格里拉。古城有坡，丽江和香格里拉更高。下关城区能停车即可。预算 220–400 元。</p><h3>天气</h3><p>大理 12 月 24 日阴 16/4℃。临沧同日阴 22/6℃。山梁比城区冷。没有查到当天封路令。交警要求或路面发亮，就在云县或南涧停下装链，不在弯道上装。</p><div class="warn"><b>今天的停法。</b> 14:00 还在云县，或无量山有雾：住云县或南涧。这样 25 日到不了西昌，到家改 28 日。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D6 · 12/24 周四</span></footer>
+<h2>临沧 → 大理</h2><p class="sub">未通车的那一段</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">临沧</text><text x="193.0" y="64" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="#5c675f">G214</text><circle cx="350.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="350.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">南涧上高速</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">大理下关</text></svg><div class="metrics"><div><b>278</b><span>公里</span></div><div><b>3 h 20</b><span>净驾驶</span></div><div><b>约 1980</b><span>下关海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:30</time><span>看云雾和 12122 再出发。这段白天走完，不赶夜路。</span></li><li><time>10:30</time><span>云县或南涧补电、换尿布、换司机。宝宝午睡不要放在翻山这一段。</span></li><li><time>14:30</time><span>南涧南上 G5612，进大理下关。不住古城，不住洱海边。</span></li><li><time>16:00</time><span>入住，问暖气。厚外套下车就穿。海拔约 1980 米，低于 3000 米，只住一夜。</span></li></ol></div><h3>为什么不是全程高速</h3><p>大临高速大理到南涧已经通车，约 84 公里。云县到南涧还在修，12 月 10 日无量山、大亮山隧道都没通车。这一段约 187 公里走 G214 祥临公路，二级路，弯多。两位司机轮流，只在白天过。</p><h3>玩</h3><p>不去大理古城、洱海、苍山、丽江、香格里拉。古城有坡，丽江和香格里拉更高。下关城区能停车即可。预算 220–400 元。</p><h3>天气</h3><p>大理 12 月 24 日阴 16/4℃。临沧同日阴 22/6℃。山梁比城区冷。没有查到当天封路令。交警要求或路面发亮，就在云县或南涧停下装链，不在弯道上装。</p><div class="warn"><b>今天的停法</b> 14:00 还在云县，或无量山有雾：住云县或南涧。这样 25 日到不了西昌，到家改 28 日。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D6 · 12/24 周四</span><span>09</span></footer>
 </section><section class="sheet">
 <p class="kicker">D7 · 12/25 周五</p>
-<h2>大理 → 西昌 · 攀枝花必充</h2>
-<div class="chips"><span>大理下关</span><span>中途补电</span><span>攀枝花</span><span>西昌</span></div><div class="metrics"><div><b>455</b><span>公里</span></div><div><b>5 h 15</b><span>净驾驶</span></div><div><b>约 1540</b><span>西昌海拔 m</span></div></div><ol class="timeline"><li><time>07:30</time><span>下关满电上高速。看四川方向有没有管制。</span></li><li><time>10:30</time><span>第一次补电、换司机。大理出来大约 160 公里，不要把攀枝花当成第一充。</span></li><li><time>13:00</time><span>攀枝花必充、午饭、换尿布。大理到攀枝花约 251 公里。</span></li><li><time>16:30</time><span>到西昌市区。攀枝花到西昌约 204 公里，走 G5。住能停车、有暖气的房间。不绕邛海。</span></li></ol><h3>怎么走</h3><p>经攀枝花走已通车的高速主线。导航若要下到村路，就回到国道或高速。没有查到 12 月 25 日这段的既定施工分流，早上再看 12122。</p><h3>充电</h3><p>455 公里超过 400 公里，必须有两个补电点：攀枝花，再加上出发后大约 160 公里的那一次。西昌城区是备选。空桩待核验。到西昌留下 30%。</p><h3>住</h3><p>西昌预算 200–360 元。凉山 12 月 24 日阴 18/3℃，25 日超出 15 天页，当晚冷暖待定。房间要暖气。</p><div class="warn"><b>今天的停法。</b> 下午 3 点还在攀枝花：住攀枝花，26 日再去西昌，到家改 28 日。不摸黑进凉山。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D7 · 12/25 周五</span></footer>
+<h2>大理 → 西昌</h2><p class="sub">攀枝花必充</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">大理下关</text><circle cx="245.3" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="245.3" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">中途补电</text><circle cx="454.7" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="454.7" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">攀枝花</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">西昌</text></svg><div class="metrics"><div><b>455</b><span>公里</span></div><div><b>5 h 15</b><span>净驾驶</span></div><div><b>约 1540</b><span>西昌海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:30</time><span>下关满电上高速。看四川方向有没有管制。</span></li><li><time>10:30</time><span>第一次补电、换司机。大理出来大约 160 公里，不要把攀枝花当成第一充。</span></li><li><time>13:00</time><span>攀枝花必充、午饭、换尿布。大理到攀枝花约 251 公里。</span></li><li><time>16:30</time><span>到西昌市区。攀枝花到西昌约 204 公里，走 G5。住能停车、有暖气的房间。不绕邛海。</span></li></ol></div><h3>怎么走</h3><p>经攀枝花走已通车的高速主线。导航若要下到村路，就回到国道或高速。没有查到 12 月 25 日这段的既定施工分流，早上再看 12122。</p><h3>充电</h3><p>455 公里超过 400 公里，必须有两个补电点：攀枝花，再加上出发后大约 160 公里的那一次。西昌城区是备选。空桩待核验。到西昌留下 30%。</p><h3>住</h3><p>西昌预算 200–360 元。凉山 12 月 24 日阴 18/3℃，25 日超出 15 天页，当晚冷暖待定。房间要暖气。</p><div class="warn"><b>今天的停法</b> 下午 3 点还在攀枝花：住攀枝花，26 日再去西昌，到家改 28 日。不摸黑进凉山。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D7 · 12/25 周五</span><span>10</span></footer>
 </section><section class="sheet">
 <p class="kicker">D8 · 12/26 周六</p>
-<h2>西昌 → 宜宾 · 返程关键日</h2>
-<div class="chips"><span>西昌</span><span>高山段</span><span>两次补电</span><span>宜宾</span></div><div class="metrics"><div><b>400</b><span>公里</span></div><div><b>4 h 40</b><span>净驾驶</span></div><div><b>约 300</b><span>宜宾海拔 m</span></div></div><ol class="timeline"><li><time>07:00</time><span>先看四川交警。西昌以北高山有冰雪或管制，就住西昌。</span></li><li><time>10:30</time><span>第一次补电、换尿布、换司机。电量到 40% 就进服务区，不等到预设的那一站。</span></li><li><time>14:00</time><span>这是分界。已经过了高山、还在往宜宾走，就继续。还在山里，就退回已经经过的县城。</span></li><li><time>17:00</time><span>到宜宾市区，靠近第二天往重庆的入口。晚饭煮面。</span></li></ol><h3>冰</h3><p>26 日没有正式预报。凉山 24 日阴 18/3℃，宜宾 24 日阴 10/4℃，都是城区。高山比城区冷。链在西昌城里装，不在匝道和弯道上装。重庆 12 月 6 日的公路通知说的是海拔 1800 米以上，不是用来判断这段。</p><h3>充电</h3><p>400 公里按两次补电。宜宾城区是最后的备选。到宜宾留下 30%。服务区有桩，和此刻有空桩，不是一回事。</p><h3>住</h3><p>宜宾连锁家庭房，预算 180–320 元。不去景区。</p><div class="warn"><b>今天的停法。</b> 早上高山管制：住西昌。27 日宜宾，28 日才到家。下午 2 点还在山里，不继续往宜宾摸黑开。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D8 · 12/26 周六</span></footer>
+<h2>西昌 → 宜宾</h2><p class="sub">返程关键日</p>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">西昌</text><circle cx="245.3" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="245.3" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">高山段</text><circle cx="454.7" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="454.7" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">两次补电</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">宜宾</text></svg><div class="metrics"><div><b>400</b><span>公里</span></div><div><b>4 h 40</b><span>净驾驶</span></div><div><b>约 300</b><span>宜宾海拔 m</span></div></div><div class="card"><ol class="timeline"><li><time>07:00</time><span>先看四川交警。西昌以北高山有冰雪或管制，就住西昌。</span></li><li><time>10:30</time><span>第一次补电、换尿布、换司机。电量到 40% 就进服务区，不等到预设的那一站。</span></li><li><time>14:00</time><span>这是分界。已经过了高山、还在往宜宾走，就继续。还在山里，就退回已经经过的县城。</span></li><li><time>17:00</time><span>到宜宾市区，靠近第二天往重庆的入口。晚饭煮面。</span></li></ol></div><h3>冰</h3><p>26 日没有正式预报。凉山 24 日阴 18/3℃，宜宾 24 日阴 10/4℃，都是城区。高山比城区冷。链在西昌城里装，不在匝道和弯道上装。重庆 12 月 6 日的公路通知说的是海拔 1800 米以上，不是用来判断这段。</p><h3>充电</h3><p>400 公里按两次补电。宜宾城区是最后的备选。到宜宾留下 30%。服务区有桩，和此刻有空桩，不是一回事。</p><h3>住</h3><p>宜宾连锁家庭房，预算 180–320 元。不去景区。</p><div class="warn"><b>今天的停法</b> 早上高山管制：住西昌。27 日宜宾，28 日才到家。下午 2 点还在山里，不继续往宜宾摸黑开。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D8 · 12/26 周六</span><span>11</span></footer>
 </section><section class="sheet">
 <p class="kicker">D9 · 12/27 周日</p>
 <h2>宜宾 → 重庆城区</h2>
-<div class="chips"><span>宜宾</span><span>G85</span><span>泸州可补</span><span>重庆城区</span></div><div class="metrics"><div><b>248</b><span>公里</span></div><div><b>2 h 55</b><span>净驾驶</span></div><div><b>下午</b><span>到家</span></div></div><ol class="timeline"><li><time>08:30</time><span>宜宾出发。电量不到 70%，先补到 85% 再走。</span></li><li><time>11:00</time><span>泸州一带补电、午饭、换尿布。248 公里仍超过一格规划间隔。</span></li><li><time>14:30</time><span>进重庆城区，用自己的导航回家。</span></li></ol><h3>怎么走</h3><p>G85 往重庆，可经泸州。这一段是盆地，按七五折。不回贵阳，也不再上高原。</p><h3>到家之后</h3><p>第一顿吃清淡的。看宝宝两到三天的精神、食欲和睡眠。留下这次哪些县城有空桩。</p><h3>天气</h3><p>27 日超出 15 天页。宜宾 24 日阴 10/4℃，重庆 24 日阴 11/5℃，只作邻近参考。当天雨雪待定。</p><div class="warn"><b>今天的停法。</b> 宜宾早上高速有冰雪管制，就再住一晚，28 日走。248 公里不要改成夜间连续开。</div>
-<footer class="ft"><span>西双版纳九日手册</span><span>D9 · 12/27 周日</span></footer>
+<div class="body"><svg class="route" viewBox="0 0 700 92" role="img"><line x1="36" y1="46" x2="664" y2="46" stroke="#2c6b4a" stroke-width="3" stroke-linecap="round"/><circle cx="36.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="36.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">宜宾</text><text x="193.0" y="64" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="#5c675f">G85</text><circle cx="350.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="350.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">泸州可补</text><circle cx="664.0" cy="46" r="6" fill="#2c6b4a" stroke="#fffdf8" stroke-width="2"/><text x="664.0" y="32" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="#162824">重庆城区</text></svg><div class="metrics"><div><b>248</b><span>公里</span></div><div><b>2 h 55</b><span>净驾驶</span></div><div><b>下午</b><span>到家</span></div></div><div class="card"><ol class="timeline"><li><time>08:30</time><span>宜宾出发。电量不到 70%，先补到 85% 再走。</span></li><li><time>11:00</time><span>泸州一带补电、午饭、换尿布。248 公里仍超过一格规划间隔。</span></li><li><time>14:30</time><span>进重庆城区，用自己的导航回家。</span></li></ol></div><h3>怎么走</h3><p>G85 往重庆，可经泸州。这一段是盆地，按七五折。不回贵阳，也不再上高原。</p><h3>到家之后</h3><p>第一顿吃清淡的。看宝宝两到三天的精神、食欲和睡眠。留下这次哪些县城有空桩。</p><h3>天气</h3><p>27 日超出 15 天页。宜宾 24 日阴 10/4℃，重庆 24 日阴 11/5℃，只作邻近参考。当天雨雪待定。</p><div class="warn"><b>今天的停法</b> 宜宾早上高速有冰雪管制，就再住一晚，28 日走。248 公里不要改成夜间连续开。</div></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>D9 · 12/27 周日</span><span>12</span></footer>
 </section><section class="sheet">
 <p class="kicker">装备 12</p>
 <h2>冷的晚上和热谷分开装</h2>
-
+<div class="body">
 <div class="cols"><div><h3>贵阳、昆明、大理、西昌</h3><ul class="clean">
 <li>防滑链、厚外套、帽子手套。20 日贵阳方向、26 日西昌以北可能用到链。</li>
 <li>玻璃水、胎压。昆明夜间大约 3℃，大理 24 日夜间 4℃，下车再套外套。</li>
@@ -133,34 +182,34 @@ a { color: inherit; }
 <li>帽子、防晒霜、驱蚊、喝水。植物园带身份证。</li>
 <li>雨衣。景洪 23 日的旧计划有雨，22 日预报是阴转多云。</li>
 </ul></div></div>
-<p>药品与北海版相同：退热、补液盐、蒙脱石散、体温计。海拔 1980 米若宝宝异常嗜睡，当天不再往更高处走，先休息。景洪方向是下坡，可以继续。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>装备 12</span></footer>
+<p>药品与北海版相同：退热、补液盐、蒙脱石散、体温计。海拔 1980 米若宝宝异常嗜睡，当天不再往更高处走，先休息。景洪方向是下坡，可以继续。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>装备 12</span><span>13</span></footer>
 </section><section class="sheet">
 <p class="kicker">衣物 13</p>
 <h2>按这一次的预报穿</h2>
-<table><thead><tr><th>日</th><th>地点</th><th>预报或参考</th><th>怎么穿</th></tr></thead><tbody><tr><td>D1</td><td>贵阳</td><td>阴 9/0</td><td>抓绒加羽绒。</td></tr><tr><td>D2</td><td>到昆明</td><td>贵阳雨夹雪 7/0，昆明 18/3</td><td>车里中层，下车羽绒。</td></tr><tr><td>D3</td><td>到景洪</td><td>景洪阴 28/14</td><td>过元江后减到单层。</td></tr><tr><td>D4</td><td>景洪</td><td>阴转多云 26/14</td><td>白天单层，早晨薄外套。帽子。</td></tr><tr><td>D5</td><td>到临沧</td><td>临沧阴 23/6</td><td>白天单层，晚上抓绒。</td></tr><tr><td>D6</td><td>到大理</td><td>大理阴 16/4</td><td>过山时羽绒。下关室内要暖气。</td></tr><tr><td>D7</td><td>到西昌</td><td>凉山 24 日阴 18/3，25 日待定</td><td>羽绒放在最上面。</td></tr><tr><td>D8</td><td>到宜宾</td><td>宜宾 24 日阴 10/4，26 日待定</td><td>高山段防风。进盆地可减。</td></tr><tr><td>D9</td><td>回家</td><td>重庆 24 日阴 11/5，27 日待定</td><td>抓绒。</td></tr></tbody></table><p>成人带 3 套速干、2 件抓绒、1 件薄羽绒、1 件单层短袖。宝宝每天 2 套。25 日以后的温度超出 15 天页，当天再看。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>衣物 13</span></footer>
+<div class="body"><table><thead><tr><th>日</th><th>地点</th><th>预报或参考</th><th>怎么穿</th></tr></thead><tbody><tr><td>D1</td><td>贵阳</td><td>阴 9/0</td><td>抓绒加羽绒。</td></tr><tr><td>D2</td><td>到昆明</td><td>贵阳雨夹雪 7/0，昆明 18/3</td><td>车里中层，下车羽绒。</td></tr><tr><td>D3</td><td>到景洪</td><td>景洪阴 28/14</td><td>过元江后减到单层。</td></tr><tr><td>D4</td><td>景洪</td><td>阴转多云 26/14</td><td>白天单层，早晨薄外套。帽子。</td></tr><tr><td>D5</td><td>到临沧</td><td>临沧阴 23/6</td><td>白天单层，晚上抓绒。</td></tr><tr><td>D6</td><td>到大理</td><td>大理阴 16/4</td><td>过山时羽绒。下关室内要暖气。</td></tr><tr><td>D7</td><td>到西昌</td><td>凉山 24 日阴 18/3，25 日待定</td><td>羽绒放在最上面。</td></tr><tr><td>D8</td><td>到宜宾</td><td>宜宾 24 日阴 10/4，26 日待定</td><td>高山段防风。进盆地可减。</td></tr><tr><td>D9</td><td>回家</td><td>重庆 24 日阴 11/5，27 日待定</td><td>抓绒。</td></tr></tbody></table><p>成人带 3 套速干、2 件抓绒、1 件薄羽绒、1 件单层短袖。宝宝每天 2 套。25 日以后的温度超出 15 天页，当天再看。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>衣物 13</span><span>14</span></footer>
 </section><section class="sheet">
 <p class="kicker">充电 14</p>
 <h2>哪一段必须有备选</h2>
-<table><thead><tr><th>段</th><th>里程</th><th>折减</th><th>补电</th></tr></thead><tbody><tr><td>D1 重庆→贵阳</td><td>381</td><td>七五折</td><td>遵义一次，城区备选</td></tr><tr><td>D2 贵阳→昆明</td><td>516</td><td>六五折</td><td>约每 160 公里一次，共三次</td></tr><tr><td>D3 昆明→景洪</td><td>513</td><td>先六五折，过元江后七五折</td><td>玉溪与元江之间、元江、普洱</td></tr><tr><td>D4 植物园</td><td>134</td><td>七五折</td><td>回酒店后充到 85–90%</td></tr><tr><td>D5 景洪→临沧</td><td>391</td><td>国道按 150–180 公里</td><td>勐海确认，澜沧主充，临沧备选</td></tr><tr><td>D6 临沧→大理</td><td>278</td><td>山路保守</td><td>云县或南涧一次，下关再确认</td></tr><tr><td>D7 大理→西昌</td><td>455</td><td>先高原后干热河谷</td><td>160 公里处一次，攀枝花必充</td></tr><tr><td>D8 西昌→宜宾</td><td>400</td><td>高山段保守</td><td>两次。宜宾城区备选</td></tr><tr><td>D9 宜宾→重庆</td><td>248</td><td>七五折</td><td>泸州一带一次</td></tr></tbody></table><p>六五折：430 × 0.65，从 90% 用到 30%，大约 168 公里。超过 400 公里的日子必须有两个补电点。空桩全部待核验。快充按 40–70 分钟，和午饭、换尿布放在一起。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>充电 14</span></footer>
+<div class="body"><table><thead><tr><th>段</th><th>里程</th><th>折减</th><th>补电</th></tr></thead><tbody><tr><td>D1 重庆→贵阳</td><td>381</td><td>七五折</td><td>遵义一次，城区备选</td></tr><tr><td>D2 贵阳→昆明</td><td>516</td><td>六五折</td><td>约每 160 公里一次，共三次</td></tr><tr><td>D3 昆明→景洪</td><td>513</td><td>先六五折，过元江后七五折</td><td>玉溪与元江之间、元江、普洱</td></tr><tr><td>D4 植物园</td><td>134</td><td>七五折</td><td>回酒店后充到 85–90%</td></tr><tr><td>D5 景洪→临沧</td><td>391</td><td>国道按 150–180 公里</td><td>勐海确认，澜沧主充，临沧备选</td></tr><tr><td>D6 临沧→大理</td><td>278</td><td>山路保守</td><td>云县或南涧一次，下关再确认</td></tr><tr><td>D7 大理→西昌</td><td>455</td><td>先高原后干热河谷</td><td>160 公里处一次，攀枝花必充</td></tr><tr><td>D8 西昌→宜宾</td><td>400</td><td>高山段保守</td><td>两次。宜宾城区备选</td></tr><tr><td>D9 宜宾→重庆</td><td>248</td><td>七五折</td><td>泸州一带一次</td></tr></tbody></table><p>六五折：430 × 0.65，从 90% 用到 30%，大约 168 公里。超过 400 公里的日子必须有两个补电点。空桩全部待核验。快充按 40–70 分钟，和午饭、换尿布放在一起。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>充电 14</span><span>15</span></footer>
 </section><section class="sheet">
 <p class="kicker">住宿 15</p>
 <h2>八晚，到店再定</h2>
-<table><thead><tr><th>晚</th><th>城市</th><th>住哪里</th><th>预算</th></tr></thead><tbody><tr><td>D1</td><td>贵阳</td><td>南侧靠 G60 往昆明。要暖气</td><td>200–350</td></tr><tr><td>D2</td><td>昆明</td><td>南或呈贡，靠往玉溪。要暖气</td><td>220–400</td></tr><tr><td>D3–D4</td><td>景洪</td><td>告庄或澜沧江边，连住两晚，能停车</td><td>250–450</td></tr><tr><td>D5</td><td>临沧</td><td>临翔，能停车。来不及则澜沧</td><td>180–320</td></tr><tr><td>D6</td><td>大理</td><td>下关，靠高速出口。要暖气。不去古城</td><td>220–400</td></tr><tr><td>D7</td><td>西昌</td><td>市区能停车、有暖气。来不及则攀枝花</td><td>200–360</td></tr><tr><td>D8</td><td>宜宾</td><td>靠近往重庆的入口</td><td>180–320</td></tr></tbody></table>
+<div class="body"><table><thead><tr><th>晚</th><th>城市</th><th>住哪里</th><th>预算</th></tr></thead><tbody><tr><td>D1</td><td>贵阳</td><td>南侧靠 G60 往昆明。要暖气</td><td>200–350</td></tr><tr><td>D2</td><td>昆明</td><td>南或呈贡，靠往玉溪。要暖气</td><td>220–400</td></tr><tr><td>D3–D4</td><td>景洪</td><td>告庄或澜沧江边，连住两晚，能停车</td><td>250–450</td></tr><tr><td>D5</td><td>临沧</td><td>临翔，能停车。来不及则澜沧</td><td>180–320</td></tr><tr><td>D6</td><td>大理</td><td>下关，靠高速出口。要暖气。不去古城</td><td>220–400</td></tr><tr><td>D7</td><td>西昌</td><td>市区能停车、有暖气。来不及则攀枝花</td><td>200–360</td></tr><tr><td>D8</td><td>宜宾</td><td>靠近往重庆的入口</td><td>180–320</td></tr></tbody></table>
 <div class="box"><b>到店五问，不提前锁死酒店。</b>
 <p>1. 暖气是地暖、暖气管，还是只有空调。贵阳和昆明的夜里接近 0℃，优先暖气。北海和景洪用空调即可。</p>
 <p>2. 热水是否全天都有，用来给宝宝冲奶和洗手。</p>
 <p>3. 能不能停车，附近有没有快充。纯停车价和房费分开问。</p>
 <p>4. 能不能加婴儿床。很多连锁明确不加床，就选家庭房或自带便携床围。</p>
 <p>5. 今晚是否营业，小功率电煮锅能不能用。不能煮就改吃清汤面、蒸蛋或粥。</p></div>
-
-<footer class="ft"><span>西双版纳九日手册</span><span>住宿 15</span></footer>
+</div>
+<footer class="ft"><span>西双版纳九日手册</span><span>住宿 15</span><span>16</span></footer>
 </section><section class="sheet">
 <p class="kicker">餐饮 16</p>
 <h2>辣的和生的分开</h2>
-
+<div class="body">
 <p>自己做的顿：出发当天早餐 1 次，途中早餐约 8 次，晚饭约 6 次。22 日中午可以在植物园外吃简餐。</p>
 <table><thead><tr><th>站</th><th>成人</th><th>宝宝</th><th>人均预算</th></tr></thead><tbody><tr><td>贵阳、昆明</td><td>米线或清汤面，辣的分开</td><td>粥、蒸蛋、软面</td><td>30–60</td></tr><tr><td>景洪</td><td>清汤米线、蔬菜</td><td>同一份不辣的。不吃烤生肉和虫蛹</td><td>30–70</td></tr><tr><td>临沧、大理、西昌、宜宾</td><td>热汤面</td><td>先盛不辣的一份</td><td>25–50</td></tr><tr><td>植物园</td><td>自带软面和水</td><td>不依赖园内餐厅</td><td>自带</td></tr></tbody></table>
 <h3>采购</h3>
@@ -169,17 +218,17 @@ a { color: inherit; }
 <li>冷冻馄饨只在 19–20 日、酒店有冷冻室时吃完。</li>
 <li>纸尿裤 60 片。22 日在景洪超市补够，不留到澜沧再找。</li>
 <li>驱蚊和瓶装水在景洪买。水果当天吃完。</li>
-</ul>
-<footer class="ft"><span>西双版纳九日手册</span><span>餐饮 16</span></footer>
+</ul></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>餐饮 16</span><span>17</span></footer>
 </section><section class="sheet">
 <p class="kicker">费用 17</p>
 <h2>绕路以后的预算</h2>
-<table><thead><tr><th>分项</th><th>计算</th><th>低</th><th>高</th></tr></thead><tbody><tr><td>电费</td><td>3316 km × 18–24 度/百公里 × 1.0–1.6 元</td><td>597</td><td>1273</td></tr><tr><td>过路费</td><td>约 2810 km 高速 × 0.45–0.55 元；约 500 km 国道不按高速费</td><td>1265</td><td>1546</td></tr><tr><td>植物园</td><td>两位成人门票 80、西区车 50；宝宝门票按官网免，车费待核</td><td>160</td><td>360</td></tr><tr><td>住宿 8 晚</td><td>景洪两晚，其余按连锁</td><td>1700</td><td>3050</td></tr><tr><td>吃饭 9 天</td><td>每天 180–280 元</td><td>1620</td><td>2520</td></tr><tr><td>预留</td><td>保险、防滑链、停车、药品</td><td>400</td><td>800</td></tr><tr><td>合计</td><td>不含购物</td><td>5742</td><td>9549</td></tr></tbody></table><p>大约 5700–9500 元。这是预算，不是报价。植物园可以删掉，省门票和 134 公里。26 日若停在西昌，会多一晚，28 日才到家。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>费用 17</span></footer>
+<div class="body"><table><thead><tr><th>分项</th><th>计算</th><th>低</th><th>高</th></tr></thead><tbody><tr><td>电费</td><td>3316 km × 18–24 度/百公里 × 1.0–1.6 元</td><td>597</td><td>1273</td></tr><tr><td>过路费</td><td>约 2810 km 高速 × 0.45–0.55 元；约 500 km 国道不按高速费</td><td>1265</td><td>1546</td></tr><tr><td>植物园</td><td>两位成人门票 80、西区车 50；宝宝门票按官网免，车费待核</td><td>160</td><td>360</td></tr><tr><td>住宿 8 晚</td><td>景洪两晚，其余按连锁</td><td>1700</td><td>3050</td></tr><tr><td>吃饭 9 天</td><td>每天 180–280 元</td><td>1620</td><td>2520</td></tr><tr><td>预留</td><td>保险、防滑链、停车、药品</td><td>400</td><td>800</td></tr><tr><td>合计</td><td>不含购物</td><td>5742</td><td>9549</td></tr></tbody></table><p>大约 5700–9500 元。这是预算，不是报价。植物园可以删掉，省门票和 134 公里。26 日若停在西昌，会多一晚，28 日才到家。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>费用 17</span><span>18</span></footer>
 </section><section class="sheet">
 <p class="kicker">应急 18</p>
 <h2>哪一天停、停在哪</h2>
-
+<div class="body">
 <div class="cols"><div><h3>电话</h3><ul class="clean">
 <li>120 / 110 / 122，高速 12122，路况 12328。</li>
 <li>植物园 0691-8715914。</li>
@@ -191,7 +240,7 @@ a { color: inherit; }
 <li>26 日：西昌。高山管制就接受 28 日到家。</li>
 </ul></div></div>
 <p class="check">□ 12/17 贵阳短期预报　□ 12/23 早 G214 雾　□ 12/26 早西昌以北　□ 沿途县城空桩　□ 植物园西门停车　□ 宝宝没有发热</p>
-<p>里程是 2026-12-10 的路线测算，从重庆城区西侧算起。景洪到临沧 391 公里、临沧到大理 278 公里、大理经攀枝花到西昌 455 公里、西昌到宜宾 400 公里、宜宾到重庆城区 248 公里。孟勐高速、大临高速云县至南涧段，截至这一天未按通车排进行程。天气来自中国天气网同一天抓取：景洪 101291601，昆明 101290101，贵阳 101260101，临沧 101291101，大理 101290201，攀枝花 101270201，凉山 101271601，宜宾 101271101，毕节 101260701。25–27 日超出 15 天页，当天雨雪待定。空桩、封路、车费是否免，待核验。公开版只写重庆城区。</p>
-<footer class="ft"><span>西双版纳九日手册</span><span>应急 18</span></footer>
+<p>里程是 2026-12-10 的路线测算，从重庆城区西侧算起。景洪到临沧 391 公里、临沧到大理 278 公里、大理经攀枝花到西昌 455 公里、西昌到宜宾 400 公里、宜宾到重庆城区 248 公里。孟勐高速、大临高速云县至南涧段，截至这一天未按通车排进行程。天气来自中国天气网同一天抓取：景洪 101291601，昆明 101290101，贵阳 101260101，临沧 101291101，大理 101290201，攀枝花 101270201，凉山 101271601，宜宾 101271101，毕节 101260701。25–27 日超出 15 天页，当天雨雪待定。空桩、封路、车费是否免，待核验。公开版只写重庆城区。</p></div>
+<footer class="ft"><span>西双版纳九日手册</span><span>应急 18</span><span>19</span></footer>
 </section>
 </body></html>

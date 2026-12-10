@@ -3,63 +3,114 @@
 """北海、西双版纳两份亲子自驾手册。结构对齐河西九日手册。"""
 import html
 import os
+import re
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 def e(s):
     return html.escape(str(s), quote=True)
 
-CSS = r"""
-@page { size: A4; margin: 11mm 12mm 13mm; }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif; color: #1c1917; background: #fff; font-size: 10.5pt; line-height: 1.45; }
-h1, h2, h3, .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; }
-.sheet { break-after: page; page-break-after: always; min-height: 265mm; position: relative; padding-bottom: 8mm; }
-.sheet:last-child { break-after: auto; }
-.kicker { letter-spacing: .22em; font-size: 8.5pt; color: #78716c; margin: 0 0 4px; font-family: "PingFang SC", sans-serif; }
-h2 { font-size: 16pt; margin: 0 0 8px; font-weight: 650; }
-h3 { font-size: 11.5pt; margin: 10px 0 4px; }
-p { margin: 0 0 6px; }
-.cover { background: #1c1917; color: #faf7f2; min-height: 273mm; margin: -11mm -12mm -13mm; padding: 18mm 16mm; }
-.cover .kicker { color: #d6d3d1; }
-.cover h1 { font-size: 32pt; line-height: 1.15; margin: 8px 0 6px; font-weight: 650; }
-.lede { font-size: 12pt; margin: 0 0 14px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 14px; }
-.stat { border: 1px solid rgba(250,247,242,.35); padding: 8px; }
-.stat b { display: block; font-size: 14pt; font-family: "PingFang SC", sans-serif; }
-.stat span { font-size: 8.5pt; color: #e7e5e4; }
-.premise { font-size: 10pt; }
-.meta { margin-top: 16px; font-size: 10pt; color: #e7e5e4; }
-ol.toc { columns: 2; font-size: 10pt; padding-left: 1.2em; }
-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 8px; }
-th, td { border-bottom: 1px solid #e7e5e4; text-align: left; vertical-align: top; padding: 4px 5px 4px 0; }
-th { font-family: "PingFang SC", sans-serif; font-weight: 600; color: #44403c; }
-.timeline { list-style: none; padding: 0; margin: 6px 0; }
-.timeline li { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding: 3px 0; border-top: 1px solid #f5f5f4; }
-.timeline time { font-family: "PingFang SC", sans-serif; font-weight: 600; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-.box { background: #faf7f2; padding: 8px 10px; }
-.warn { background: #fef3c7; padding: 8px 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
-.chips span { border: 1px solid #d6d3d1; border-radius: 99px; padding: 1px 8px; font-size: 8.5pt; font-family: "PingFang SC", sans-serif; }
-.metrics { display: flex; gap: 14px; margin: 4px 0 8px; font-family: "PingFang SC", sans-serif; }
-.metrics b { font-size: 16pt; display: block; }
-.metrics span { font-size: 8pt; color: #78716c; }
-footer.ft { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 8pt; color: #a8a29e; font-family: "PingFang SC", sans-serif; }
-svg.map { width: 100%; height: auto; background: #f5f5f4; }
-ul.clean { margin: 4px 0 8px; padding-left: 1.1em; }
-ul.clean li { margin: 0 0 3px; }
-.check { font-size: 9.5pt; }
-a { color: inherit; }
+ROAD = re.compile(r"^(G|S)\d")
+
+def css(t):
+    bar = "".join(f".bar i:nth-child({i+1}){{background:{c}}}" for i, c in enumerate(t["bar"]))
+    return f"""
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; padding: 0; }}
+body {{
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  color: {t["ink"]}; background: {t["paper"]};
+  font-size: 10.2pt; line-height: 1.48;
+}}
+h1, h2, h3, .sans, time, .stat b, .metrics b, .kicker, footer.ft, th, .chips span {{
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+}}
+.sheet {{
+  width: 210mm; height: 297mm; overflow: hidden;
+  padding: 13mm 15mm 11mm;
+  display: flex; flex-direction: column;
+  break-after: page; page-break-after: always;
+  background: {t["paper"]}; color: {t["ink"]};
+  position: relative;
+}}
+.sheet:last-child {{ break-after: auto; }}
+.kicker {{ letter-spacing: .18em; font-size: 8pt; color: {t["muted"]}; margin: 0 0 6px; }}
+h2 {{ font-size: 18pt; line-height: 1.25; margin: 0 0 2px; font-weight: 650; letter-spacing: .01em; }}
+.sub {{ margin: 0 0 8px; color: {t["muted"]}; font-size: 10pt; }}
+h3 {{ font-size: 11pt; margin: 9px 0 3px; font-weight: 650; }}
+p {{ margin: 0 0 5px; }}
+.cover {{
+  background: {t["ink"]}; color: {t["paper"]};
+  padding: 16mm 16mm 12mm;
+}}
+.cover .kicker {{ color: rgba(244,240,230,.72); }}
+.cover h1 {{ font-size: 32pt; line-height: 1.12; margin: 10px 0 8px; font-weight: 640; color: {t["paper"]}; }}
+.cover .lede {{ font-size: 13pt; line-height: 1.45; margin: 0 0 14px; color: rgba(244,240,230,.92); }}
+.when {{ color: {t["gold"]}; font-family: "PingFang SC", sans-serif; font-weight: 650; font-size: 12.5pt; letter-spacing: .04em; margin: 0 0 10px; }}
+.bar {{ display: flex; height: 7px; gap: 3px; margin: 0 0 14px; }}
+.bar i {{ flex: 1; display: block; }}
+{bar}
+.stats {{ display: grid; grid-template-columns: repeat(4, 1fr); margin: 4px 0 14px; border-top: 1px solid rgba(244,240,230,.28); border-bottom: 1px solid rgba(244,240,230,.28); }}
+.stat {{ padding: 10px 8px 10px 0; }}
+.stat + .stat {{ border-left: 1px solid rgba(244,240,230,.22); padding-left: 12px; }}
+.stat b {{ display: block; font-size: 16pt; font-weight: 650; line-height: 1.15; }}
+.stat span {{ display: block; margin-top: 3px; font-size: 8pt; color: rgba(244,240,230,.78); font-family: "PingFang SC", sans-serif; }}
+.band {{ background: {t["band"]}; color: #fffaf6; padding: 9px 12px; font-size: 10pt; line-height: 1.5; margin: 0 0 12px; }}
+.band b {{ display: block; font-family: "PingFang SC", sans-serif; letter-spacing: .12em; font-size: 8pt; margin-bottom: 3px; }}
+.cover .meta {{ margin: 0; font-size: 9.5pt; color: rgba(244,240,230,.84); line-height: 1.55; }}
+.spacer {{ flex: 1; }}
+.tocline {{ margin: 0; font-family: "PingFang SC", sans-serif; font-size: 8pt; letter-spacing: .04em; color: rgba(244,240,230,.78); line-height: 1.7; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 8px; }}
+th, td {{ text-align: left; vertical-align: top; padding: 4px 6px; }}
+thead th {{ background: {t["ink"]}; color: {t["paper"]}; font-weight: 600; }}
+td {{ border-bottom: 1px solid {t["rule"]}; }}
+tbody tr:nth-child(odd) td {{ background: rgba(255,253,248,.55); }}
+.timeline {{ list-style: none; padding: 2px 2px 2px 0; margin: 0; }}
+.timeline li {{ display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 4px 0; border-top: 1px solid {t["rule"]}; }}
+.timeline li:first-child {{ border-top: 0; }}
+.timeline time {{ font-weight: 650; color: {t["accent"]}; font-variant-numeric: tabular-nums; }}
+.card {{ background: {t["card"]}; border: 1px solid {t["rule"]}; padding: 4px 10px 6px; margin: 0 0 8px; }}
+.cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }}
+.box {{ background: {t["card"]}; border: 1px solid {t["rule"]}; padding: 8px 10px; }}
+.warn {{ background: {t["card"]}; border-left: 3.5px solid {t["band"]}; padding: 7px 10px; margin-top: 6px; font-size: 9.6pt; }}
+.warn b {{ color: {t["band"]}; font-family: "PingFang SC", sans-serif; }}
+.metrics {{ display: flex; gap: 0; margin: 2px 0 8px; font-family: "PingFang SC", sans-serif; }}
+.metrics div {{ padding: 0 14px 0 0; margin-right: 14px; border-right: 1px solid {t["rule"]}; }}
+.metrics div:last-child {{ border-right: 0; }}
+.metrics b {{ font-size: 15pt; display: block; line-height: 1.1; font-weight: 650; }}
+.metrics span {{ font-size: 8pt; color: {t["muted"]}; }}
+.route {{ width: 100%; height: auto; margin: 2px 0 4px; }}
+footer.ft {{
+  margin-top: auto; display: flex; justify-content: space-between;
+  font-size: 8pt; color: {t["muted"]}; border-top: 1px solid {t["rule"]}; padding-top: 4px;
+}}
+.cover footer.ft {{ display: none; }}
+svg.map {{ width: 100%; height: auto; background: {t["card"]}; border: 1px solid {t["rule"]}; }}
+.legend {{ font-family: "PingFang SC", sans-serif; font-size: 8pt; color: {t["muted"]}; margin: 4px 0 8px; }}
+.legend i {{ display: inline-block; width: 18px; height: 3px; background: {t["accent"]}; margin: 0 4px 2px 8px; vertical-align: middle; }}
+.legend i.ice {{ background: transparent; border-top: 2px dashed {t["band"]}; height: 0; }}
+ul.clean {{ margin: 4px 0 8px; padding-left: 1.1em; }}
+ul.clean li {{ margin: 0 0 3px; }}
+.check {{ font-size: 9.2pt; }}
+a {{ color: inherit; }}
+@media screen {{
+  html {{ background: #cfc6b8; }}
+  body {{ background: transparent; }}
+  .sheet {{ margin: 16px auto; box-shadow: 0 12px 32px rgba(40, 32, 24, .18); }}
+}}
+@media print {{
+  html, body {{ background: #fff; }}
+  .sheet {{ margin: 0; box-shadow: none; }}
+}}
 """
 
-def sheet(book, kicker, title, body):
+def sheet(book, kicker, title, body, num):
     return f'''<section class="sheet">
 <p class="kicker">{e(kicker)}</p>
 <h2>{title}</h2>
-{body}
-<footer class="ft"><span>{e(book)}</span><span>{e(kicker)}</span></footer>
+<div class="body">{body}</div>
+<footer class="ft"><span>{e(book)}</span><span>{e(kicker)}</span><span>{num:02d}</span></footer>
 </section>'''
 
 def timeline(rows):
@@ -84,70 +135,128 @@ def metrics(items):
         f"<div><b>{e(v)}</b><span>{e(lb)}</span></div>" for v, lb in items
     ) + "</div>"
 
-def day_page(book, d):
+def route_svg(strip, metrics, accent, ink, muted):
+    nodes = []
+    edge = ""
+    for item in strip:
+        if ROAD.match(item) or item in ("渝湘复线",):
+            edge = item
+            continue
+        nodes.append((item, edge))
+        edge = ""
+    if len(nodes) < 2:
+        nodes = [(item, "") for item in strip] or [("本日", "")]
+    n = len(nodes)
+    W, H = 700, 112
+    left, right, y = 36, 664, 46
+    span = (right - left) / (n - 1) if n > 1 else 1
+    parts = [f'<line x1="{left}" y1="{y}" x2="{right if n > 1 else left + 1}" y2="{y}" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>']
+    for i, (name, road) in enumerate(nodes):
+        x = left + i * span
+        if i and road:
+            mx = left + (i - 0.5) * span
+            parts.append(f'<text x="{mx:.1f}" y="{y + 18}" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="{muted}">{e(road)}</text>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{y}" r="6" fill="{accent}" stroke="#fffdf8" stroke-width="2"/>')
+        parts.append(f'<text x="{x:.1f}" y="{y - 14}" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="{ink}">{e(name)}</text>')
+    return f'<svg class="route" viewBox="0 0 {W} 92" role="img">{"".join(parts)}</svg>'
+
+def day_page(book, d, num):
     blocks = []
     for title, paras in d["blocks"]:
         ps = "".join(f"<p>{p}</p>" for p in paras)
         blocks.append(f"<h3>{e(title)}</h3>{ps}")
-    body = chips(d["strip"]) + metrics(d["metrics"]) + timeline(d["time"]) + "".join(blocks)
+    t = book["theme"]
+    main, _, sub = d["title"].partition(" · ")
+    head = f"<h2>{e(main)}</h2>" + (f'<p class="sub">{e(sub)}</p>' if sub else "")
+    body = (
+        route_svg(d["strip"], d["metrics"], t["accent"], t["ink"], t["muted"])
+        + metrics(d["metrics"])
+        + '<div class="card">' + timeline(d["time"]) + "</div>"
+        + "".join(blocks)
+    )
     if d.get("warn"):
-        body += f'<div class="warn"><b>今天的停法。</b> {d["warn"]}</div>'
-    return sheet(book, d["kicker"], d["title"], body)
+        body += f'<div class="warn"><b>今天的停法</b> {d["warn"]}</div>'
+    return f'''<section class="sheet">
+<p class="kicker">{e(d["kicker"])}</p>
+{head}
+<div class="body">{body}</div>
+<footer class="ft"><span>{e(book["short"])}</span><span>{e(d["kicker"])}</span><span>{num:02d}</span></footer>
+</section>'''
 
-def map_svg(nodes, segs, ice_pairs):
+def map_svg(nodes, segs, ice_pairs, accent, band, ink):
     lons = [n[2] for n in nodes]
     lats = [n[3] for n in nodes]
-    minx, maxx = min(lons) - 0.35, max(lons) + 0.45
-    miny, maxy = min(lats) - 0.35, max(lats) + 0.35
+    minx, maxx = min(lons) - 0.55, max(lons) + 0.7
+    miny, maxy = min(lats) - 0.45, max(lats) + 0.55
+    W, H = 680, 390
     def xy(lon, lat):
-        x = 28 + (lon - minx) / (maxx - minx) * 500
-        y = 22 + (maxy - lat) / (maxy - miny) * 250
-        return round(x, 1), round(y, 1)
+        x = 36 + (lon - minx) / (maxx - minx) * (W - 72)
+        y = 28 + (maxy - lat) / (maxy - miny) * (H - 56)
+        return x, y
     pos = {n[0]: xy(n[2], n[3]) for n in nodes}
-    lines = []
+    parts = []
+    for i in range(1, 5):
+        yy = 28 + i * (H - 56) / 5
+        parts.append(f'<line x1="24" y1="{yy:.1f}" x2="{W - 16}" y2="{yy:.1f}" stroke="#e7e0d2" stroke-width="1"/>')
+    for a, b in segs:
+        x1, y1 = pos[a]
+        x2, y2 = pos[b]
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/>')
     for a, b in segs:
         x1, y1 = pos[a]
         x2, y2 = pos[b]
         ice = (a, b) in ice_pairs or (b, a) in ice_pairs
-        dash = ' stroke-dasharray="6 4"' if ice else ""
-        color = "#1d4ed8" if ice else "#0f766e"
-        lines.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="2.5"{dash}/>')
-    dots = []
-    for i, name, lon, lat, dx, dy in nodes:
-        x, y = pos[i]
-        dots.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#b45309"/><text x="{x+dx}" y="{y+dy}" font-size="12" font-family="PingFang SC, sans-serif" fill="#1c1917">{e(name)}</text>')
-    return f'<svg class="map" viewBox="0 0 560 290" role="img">{"".join(lines)}{"".join(dots)}</svg>'
+        color = band if ice else accent
+        dash = ' stroke-dasharray="7 5"' if ice else ""
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="2.6" stroke-linecap="round"{dash}/>')
+    for _i, name, lon, lat, dx, dy in nodes:
+        x, y = pos[_i]
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{accent}" stroke="#fffdf8" stroke-width="2"/>')
+        tx, ty = x + dx * 0.72, y + dy
+        tw = max(36, len(name) * 13 + 8)
+        parts.append(f'<rect x="{tx - 2:.1f}" y="{ty - 13:.1f}" width="{tw}" height="16" fill="#fffdf8" opacity="0.92"/>')
+        parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="12" font-family="PingFang SC, sans-serif" fill="{ink}">{e(name)}</text>')
+    parts.append(f'<text x="{W - 28}" y="22" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="{ink}">北</text>')
+    return f'<svg class="map" viewBox="0 0 {W} {H}" role="img">{"".join(parts)}</svg>'
 
 def cover(book):
+    t = book["theme"]
     stats = "".join(
         f'<div class="stat"><b>{e(v)}</b><span>{e(lb)}</span></div>' for v, lb in book["stats"]
     )
-    toc = "".join(f"<li>{e(x)}</li>" for x in book["toc"])
+    bar = "".join("<i></i>" for _ in t["bar"])
+    toc = "　".join(e(x) for x in book["toc"])
     return f'''<section class="sheet cover">
 <p class="kicker">FAMILY TRIP HANDBOOK · 2026 WINTER · 2026.12.10 核对</p>
 <h1>{e(book["title"])}</h1>
 <p class="lede">{book["lede"]}</p>
+<p class="when">{e(book["dates"])}</p>
+<div class="bar">{bar}</div>
 <div class="stats">{stats}</div>
-<p class="premise">{book["premise"]}</p>
+<div class="band"><b>三条前提</b>{e(book["premise"])}</div>
 <p class="meta">{e(book["meta"])}</p>
-<ol class="toc">{toc}</ol>
+<div class="spacer"></div>
+<p class="tocline">{toc}</p>
 </section>'''
 
 def render(book):
+    t = book["theme"]
     parts = [cover(book)]
-    parts.append(sheet(book["short"], "行前必读 01", "先读这一页", book["preread"]))
-    map_body = map_svg(book["nodes"], book["segs"], book["ice"]) + book["master"]
-    parts.append(sheet(book["short"], "地图与总表 02", "全程怎么走", map_body))
+    n = 2
+    parts.append(sheet(book["short"], "行前必读 01", "先读这一页", book["preread"], n)); n += 1
+    legend = '<p class="legend"><i></i>行车　　<i class="ice"></i>结冰风险，不是封路令</p>'
+    map_body = map_svg(book["nodes"], book["segs"], book["ice"], t["accent"], t["band"], t["ink"]) + legend + book["master"]
+    parts.append(sheet(book["short"], "地图与总表 02", "全程怎么走", map_body, n)); n += 1
     for d in book["days"]:
-        parts.append(day_page(book["short"], d))
+        parts.append(day_page(book, d, n)); n += 1
     for kicker, title, body in book["tail"]:
-        parts.append(sheet(book["short"], kicker, title, body))
+        parts.append(sheet(book["short"], kicker, title, body, n)); n += 1
     html_doc = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{e(book["title"])}</title>
-<style>{CSS}</style>
+<style>{css(t)}</style>
 </head><body>
 {"".join(parts)}
 </body></html>'''
@@ -360,7 +469,7 @@ def beihai():
             ["D8", "12/26 六", "自驾", "桂林 → 酉阳，14:30 看怀化", "574 km", "酉阳"],
             ["D9", "12/27 日", "自驾", "酉阳或怀化 → 重庆城区", "310 或 535", "家"],
         ],
-    ) + "<p>蓝虚线是按地形和趋势预报判断的易结冰路：去程贵阳—河池，返程桂林—酉阳。不是已发布的封路。公开地图只标重庆城区。</p>"
+    ) + "<p>图上的虚线是按地形和趋势预报判断的易结冰路：去程贵阳—河池，返程桂林—酉阳。不是已发布的封路。公开地图只标重庆城区。</p>"
     preread = """
 <p>两位司机，2 岁宝宝，纯电车。自测最高续航约 430 公里。冬天不按满电跑满来排：广西和平原按七五折，间隔 200–240 公里；贵阳到河池、桂林以北再保守。出发 85%–90%，长途到站留下 30%。这是测算假设，不是这辆车的实测。空桩出发前一晚用充电 App 看。</p>
 <div class="box"><b>三条已经定下的事。</b>
@@ -471,7 +580,13 @@ def beihai():
         lede="自驾到银滩 · 返程经桂林<br>红树林可删 · 25 日必须北返",
         premise="本方案三条前提：① 两位司机轮流开，宝宝午睡放在直路上；② 去程 G75，返程改走柳北高速和桂柳高速，不走已经去过的钦州、南宁、河池、贵阳；③ 北海这趟的温暖是相对的，22–24 日趋势预报是下雨、大约 12–17℃，不是晴天赶海。",
         meta="出发：重庆城区 · 纯电约 430 km，冬季按七五折 · 2 大 1 小（2 岁）· 2026.12.19–12.27 · 住宿到店筛选",
-        toc=["02 行前必读", "03 地图与总表", "04–12 每日 D1–D9", "13 装备", "14 衣物", "15 充电", "16 住宿", "17 餐饮", "18 费用", "19 应急"],
+        dates="2026.12.19 周六 — 12.27 周日（9 天）",
+        toc=["02 行前必读", "03 地图与总表", "04–12 每日", "13 装备", "14 衣物", "15 充电", "16 住宿", "17 餐饮", "18 费用", "19 应急"],
+        theme={
+            "ink": "#10293a", "paper": "#f4f0e6", "gold": "#e2b15c", "accent": "#1d7392",
+            "band": "#a33b32", "muted": "#5c6b76", "card": "#fffdf8", "rule": "#e4d9c6",
+            "bar": ["#1d7392", "#2a8fa3", "#3aa8a4", "#e2b15c", "#d39a45", "#c47d3a", "#3d6f90", "#4e5d86", "#6a4e6d"],
+        },
         stats=[("9 天", "12/19–12/27"), ("2610 km", "来回自驾"), ("两位", "轮流驾驶"), ("3 天", "银滩可玩")],
         preread=preread, master=master, days=days, nodes=nodes, segs=segs, ice=ice, tail=tail,
     )
@@ -676,7 +791,7 @@ def banna():
             ["D8", "12/26 六", "自驾", "西昌 → 宜宾，看高山", "400 km", "宜宾"],
             ["D9", "12/27 日", "自驾", "宜宾 → 重庆城区", "248 km", "家"],
         ],
-    ) + "<p>去程是贵阳、昆明、景洪。返程是临沧、大理、西昌、宜宾。蓝虚线是结冰风险：去程贵阳—昆明，返程西昌—宜宾，按预报和地形判断，不是已发布封路。临沧到大理画的是实线，但中间约 187 公里还是 G214，高速没通。公开地图只标重庆城区。</p>"
+    ) + "<p>去程是贵阳、昆明、景洪。返程是临沧、大理、西昌、宜宾。图上的虚线是结冰风险：去程贵阳—昆明，返程西昌—宜宾，按预报和地形判断，不是已发布封路。临沧到大理画的是实线，但中间约 187 公里还是 G214，高速没通。公开地图只标重庆城区。</p>"
     preread = """
 <p>两位司机，2 岁宝宝，纯电车。景洪 22 日的趋势预报大约 26/14℃。去程仍走 G75、G60、G8511，在贵阳和昆明各住一夜。返程改道，不再进已经去过的城市。</p>
 <div class="box"><b>三条已经定下的事。</b>
@@ -792,7 +907,13 @@ def banna():
         lede="自驾到景洪 · 返程经临沧、宜宾<br>植物园只玩 22 日 · 不走去过的城市",
         premise="本方案三条前提：① 返程经临沧、大理、西昌、宜宾，不进普洱、玉溪、昆明、贵阳；② 景洪只完整玩 22 日，23 日离开，27 日到家；③ 不去 3000 米以上。大理约 1980 米只住一夜。",
         meta="出发：重庆城区 · 纯电约 430 km · 2 大 1 小（2 岁）· 2026.12.19–12.27 · 住宿到店筛选",
-        toc=["02 行前必读", "03 地图与总表", "04–12 每日 D1–D9", "13 装备", "14 衣物", "15 充电", "16 住宿", "17 餐饮", "18 费用", "19 应急"],
+        dates="2026.12.19 周六 — 12.27 周日（9 天）",
+        toc=["02 行前必读", "03 地图与总表", "04–12 每日", "13 装备", "14 衣物", "15 充电", "16 住宿", "17 餐饮", "18 费用", "19 应急"],
+        theme={
+            "ink": "#162824", "paper": "#f3efe4", "gold": "#d7a15a", "accent": "#2c6b4a",
+            "band": "#8d4034", "muted": "#5c675f", "card": "#fffdf8", "rule": "#e3d9c6",
+            "bar": ["#2c6b4a", "#3d7d52", "#6d8f45", "#d08a3a", "#3e7268", "#3a6278", "#3e5670", "#4a4e68", "#6a5348"],
+        },
         stats=[("9 天", "12/19–12/27"), ("3316 km", "含植物园来回"), ("约 1980 m", "大理只住一夜"), ("26/14℃", "景洪 22 日趋势")],
         preread=preread, master=master, days=days, nodes=nodes, segs=segs, ice=ice, tail=tail,
     )
@@ -804,22 +925,33 @@ def index():
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>2026年12月南线亲子自驾</title>
 <style>
-body { font-family: "PingFang SC", "Noto Sans SC", sans-serif; margin: 0; background: #1c1917; color: #faf7f2; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
-h1 { font-size: 28px; margin: 0 0 8px; }
+body { font-family: "PingFang SC", "Noto Sans SC", sans-serif; margin: 0; background: #cfc6b8; color: #1c1915; }
+main { max-width: 760px; margin: 0 auto; padding: 36px 18px 56px; }
+.kicker { letter-spacing: .18em; font-size: 12px; color: #5c564c; }
+h1 { font-size: 34px; margin: 8px 0 8px; font-weight: 650; }
 p { line-height: 1.55; }
-a { color: #fde68a; }
-.card { display: block; border: 1px solid rgba(250,247,242,.3); padding: 14px 16px; margin: 12px 0; text-decoration: none; color: inherit; }
-.card b { display: block; font-size: 18px; margin-bottom: 4px; }
-small { color: #d6d3d1; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+a.card { display: block; text-decoration: none; color: #f4f0e6; padding: 18px 16px 16px; min-height: 168px; }
+a.card b { display: block; font-size: 22px; margin: 10px 0 6px; }
+a.card span { display: block; font-size: 13px; line-height: 1.45; color: rgba(244,240,230,.86); }
+.sea { background: #10293a; }
+.forest { background: #162824; }
+.bar { display: flex; height: 6px; gap: 3px; }
+.bar i { flex: 1; display: block; }
+.links { margin-top: 16px; font-size: 14px; }
+.links a { color: #10293a; }
+small { color: #5c564c; }
+@media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
 </style>
 </head><body><main>
-<p>2026.12.19–12.27 · 两位司机 · 2 岁 · 纯电 · 重庆城区出发</p>
+<p class="kicker">2026.12.19–12.27 · 两位司机 · 2 岁 · 纯电 · 重庆城区出发</p>
 <h1>南线两份九日手册</h1>
-<p>结构按河西手册：行前、总表、每天时间轴、装备、衣物、充电、住宿、餐饮、费用、应急。公开版只写重庆城区。</p>
-<a class="card" href="beihai.html"><b>北海</b>去程 G75，返程经桂林、酉阳。银滩大约 12–17℃，有雨。<small>网页 · PDF 另附</small></a>
-<a class="card" href="banna.html"><b>西双版纳</b>去程经贵阳、昆明。返程经临沧、大理、宜宾，不走去过的城市。景洪只玩 22 日。<small>网页 · PDF 另附</small></a>
-<p><a href="北海亲子9日手册.pdf">北海 PDF</a> · <a href="西双版纳亲子9日手册.pdf">西双版纳 PDF</a></p>
+<p>行前、总表、每天的路线和时间、装备、衣物、充电、住宿、餐饮、费用、应急。公开版只写重庆城区。</p>
+<div class="row">
+<a class="card sea" href="beihai.html"><div class="bar"><i style="background:#1d7392"></i><i style="background:#3aa8a4"></i><i style="background:#e2b15c"></i><i style="background:#c47d3a"></i><i style="background:#3d6f90"></i></div><b>北海</b><span>去程 G75，返程经桂林、酉阳。银滩大约 12–17℃，有雨。</span></a>
+<a class="card forest" href="banna.html"><div class="bar"><i style="background:#2c6b4a"></i><i style="background:#6d8f45"></i><i style="background:#d08a3a"></i><i style="background:#3a6278"></i><i style="background:#6a5348"></i></div><b>西双版纳</b><span>去程经贵阳、昆明。返程经临沧、大理、宜宾。景洪只玩 22 日。</span></a>
+</div>
+<p class="links"><a href="北海亲子9日手册.pdf">北海 PDF</a> · <a href="西双版纳亲子9日手册.pdf">西双版纳 PDF</a></p>
 <p><small>天气与里程核对日 2026-12-10。空桩、封路、门票以出发当天为准。</small></p>
 </main></body></html>"""
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
