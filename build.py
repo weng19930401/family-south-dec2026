@@ -62,7 +62,7 @@ p {{ margin: 0 0 5px; }}
 .spacer {{ flex: 1; }}
 .tocline {{ margin: 0; font-family: "PingFang SC", sans-serif; font-size: 8pt; letter-spacing: .04em; color: rgba(244,240,230,.78); line-height: 1.7; }}
 table {{ width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 8px; }}
-th, td {{ text-align: left; vertical-align: top; padding: 4px 6px; }}
+th, td {{ text-align: left; vertical-align: top; padding: 5px 6px; }}
 thead th {{ background: {t["ink"]}; color: {t["paper"]}; font-weight: 600; }}
 td {{ border-bottom: 1px solid {t["rule"]}; }}
 tbody tr:nth-child(odd) td {{ background: rgba(255,253,248,.55); }}
@@ -80,7 +80,33 @@ tbody tr:nth-child(odd) td {{ background: rgba(255,253,248,.55); }}
 .metrics div:last-child {{ border-right: 0; }}
 .metrics b {{ font-size: 15pt; display: block; line-height: 1.1; font-weight: 650; }}
 .metrics span {{ font-size: 8pt; color: {t["muted"]}; }}
-.route {{ width: 100%; height: auto; margin: 2px 0 4px; }}
+.route {{ width: 100%; height: 24mm; margin: 1px 0 3px; background: {t["card"]}; border: 1px solid {t["rule"]}; }}
+.dayhead {{ display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: end; border-bottom: 2px solid {t["ink"]}; padding-bottom: 6px; margin-bottom: 2px; }}
+.badge {{ background: {t["accent"]}; color: #fffdf8; padding: 6px 8px 5px; min-width: 58px; }}
+.badge b {{ display: block; font-size: 15pt; line-height: 1; font-weight: 650; }}
+.badge small {{ display: block; margin-top: 3px; font-size: 7.5pt; letter-spacing: .02em; }}
+.daytitle h2 {{ font-size: 16pt; }}
+.dayhead .metrics {{ margin: 0; }}
+.dayhead .metrics b {{ font-size: 13pt; }}
+.split {{ flex: 1; display: grid; grid-template-columns: 1.12fr .88fr; gap: 10px 14px; min-height: 0; margin-top: 4px; }}
+.side {{ display: flex; flex-direction: column; gap: 7px; }}
+.note {{ flex: 0 0 auto; background: {t["card"]}; border: 1px solid {t["rule"]}; padding: 7px 9px 5px; }}
+.note:last-child:not(:first-child) {{ margin-top: auto; }}
+.note h3 {{ margin: 0 0 3px; font-size: 10.5pt; }}
+.note p {{ font-size: 9.4pt; }}
+.day .timeline {{ border-left: 2px solid {t["accent"]}; margin: 0; padding-left: 8px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }}
+.day .card {{ flex: 1; display: flex; flex-direction: column; padding: 6px 8px 6px 4px; margin: 0; }}
+.sched {{ margin-top: 8px; }}
+.srow {{ display: grid; grid-template-columns: 8px 28px 78px 1fr auto; gap: 8px; align-items: center; padding: 4.5px 0; border-top: 1px solid rgba(244,240,230,.16); font-family: "PingFang SC", sans-serif; font-size: 9pt; }}
+.srow i {{ width: 8px; height: 8px; display: block; }}
+.srow b {{ color: {t["gold"]}; font-weight: 650; }}
+.srow em {{ font-style: normal; }}
+.srow small {{ color: rgba(244,240,230,.72); }}
+.sheet > h2 {{ padding-bottom: 4px; border-bottom: 1px solid {t["rule"]}; margin-bottom: 8px; }}
+.daysheet {{ margin-top: 8px; }}
+.daysheet .srow {{ border-top: 1px solid {t["rule"]}; color: {t["ink"]}; font-size: 8.6pt; padding: 3.5px 0; }}
+.daysheet .srow b {{ color: {t["accent"]}; }}
+.daysheet .srow small {{ color: {t["muted"]}; }}
 footer.ft {{
   margin-top: auto; display: flex; justify-content: space-between;
   font-size: 8pt; color: {t["muted"]}; border-top: 1px solid {t["rule"]}; padding-top: 4px;
@@ -98,6 +124,18 @@ a {{ color: inherit; }}
   html {{ background: #cfc6b8; }}
   body {{ background: transparent; }}
   .sheet {{ margin: 16px auto; box-shadow: 0 12px 32px rgba(40, 32, 24, .18); }}
+}}
+@media screen and (max-width: 840px) {{
+  html {{ background: {t["paper"]}; }}
+  .sheet {{
+    width: auto; height: auto; min-height: 0; overflow: visible;
+    margin: 0; box-shadow: none; padding: 18px 16px 22px;
+  }}
+  .cover {{ padding: 22px 16px 18px; }}
+  .cover h1 {{ font-size: 26pt; }}
+  .split {{ grid-template-columns: 1fr; }}
+  .day .timeline {{ height: auto; justify-content: flex-start; gap: 2px; }}
+  .stats {{ grid-template-columns: 1fr 1fr; }}
 }}
 @media print {{
   html, body {{ background: #fff; }}
@@ -135,51 +173,58 @@ def metrics(items):
         f"<div><b>{e(v)}</b><span>{e(lb)}</span></div>" for v, lb in items
     ) + "</div>"
 
-def route_svg(strip, metrics, accent, ink, muted):
+def is_edge(item):
+    return bool(ROAD.match(item) or item in ("渝湘复线",) or item.endswith("km") or item.endswith("公里"))
+
+def route_svg(strip, accent, ink, muted):
     nodes = []
-    edge = ""
+    edges = []
     for item in strip:
-        if ROAD.match(item) or item in ("渝湘复线",):
-            edge = item
+        if is_edge(item):
+            edges.append(item)
             continue
-        nodes.append((item, edge))
-        edge = ""
+        nodes.append((item, " · ".join(edges)))
+        edges = []
+    if edges and nodes:
+        name, prev = nodes[-1]
+        nodes[-1] = (name, " · ".join(x for x in (prev, " · ".join(edges)) if x))
     if len(nodes) < 2:
-        nodes = [(item, "") for item in strip] or [("本日", "")]
+        nodes = [(item, "") for item in strip if not is_edge(item)] or [("本日", "")]
     n = len(nodes)
-    W, H = 700, 112
-    left, right, y = 36, 664, 46
+    left, right, y = 28, 672, 28
     span = (right - left) / (n - 1) if n > 1 else 1
     parts = [f'<line x1="{left}" y1="{y}" x2="{right if n > 1 else left + 1}" y2="{y}" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>']
     for i, (name, road) in enumerate(nodes):
         x = left + i * span
         if i and road:
             mx = left + (i - 0.5) * span
-            parts.append(f'<text x="{mx:.1f}" y="{y + 18}" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="{muted}">{e(road)}</text>')
-        parts.append(f'<circle cx="{x:.1f}" cy="{y}" r="6" fill="{accent}" stroke="#fffdf8" stroke-width="2"/>')
-        parts.append(f'<text x="{x:.1f}" y="{y - 14}" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="{ink}">{e(name)}</text>')
-    return f'<svg class="route" viewBox="0 0 {W} 92" role="img">{"".join(parts)}</svg>'
+            parts.append(f'<text x="{mx:.1f}" y="{y + 16}" text-anchor="middle" font-size="10" font-family="PingFang SC, sans-serif" fill="{muted}">{e(road)}</text>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{y}" r="5.5" fill="{accent}" stroke="#fffdf8" stroke-width="2"/>')
+        anchor = "start" if i == 0 else "end" if i == n - 1 else "middle"
+        dx = 0 if anchor == "middle" else (2 if anchor == "start" else -2)
+        parts.append(f'<text x="{x + dx:.1f}" y="{y - 12}" text-anchor="{anchor}" font-size="11" font-family="PingFang SC, sans-serif" fill="{ink}">{e(name)}</text>')
+    return f'<svg class="route" viewBox="0 0 700 52" role="img">{"".join(parts)}</svg>'
 
 def day_page(book, d, num):
-    blocks = []
+    t = book["theme"]
+    notes = []
     for title, paras in d["blocks"]:
         ps = "".join(f"<p>{p}</p>" for p in paras)
-        blocks.append(f"<h3>{e(title)}</h3>{ps}")
-    t = book["theme"]
+        notes.append(f'<div class="note"><h3>{e(title)}</h3>{ps}</div>')
     main, _, sub = d["title"].partition(" · ")
-    head = f"<h2>{e(main)}</h2>" + (f'<p class="sub">{e(sub)}</p>' if sub else "")
-    body = (
-        route_svg(d["strip"], d["metrics"], t["accent"], t["ink"], t["muted"])
-        + metrics(d["metrics"])
-        + '<div class="card">' + timeline(d["time"]) + "</div>"
-        + "".join(blocks)
-    )
-    if d.get("warn"):
-        body += f'<div class="warn"><b>今天的停法</b> {d["warn"]}</div>'
-    return f'''<section class="sheet">
-<p class="kicker">{e(d["kicker"])}</p>
-{head}
-<div class="body">{body}</div>
+    code, _, when = d["kicker"].partition(" · ")
+    warn = f'<div class="warn"><b>今天的停法</b> {d["warn"]}</div>' if d.get("warn") else ""
+    return f'''<section class="sheet day">
+<header class="dayhead">
+<div class="badge"><b>{e(code)}</b><small>{e(when)}</small></div>
+<div class="daytitle"><h2>{e(main)}</h2>{f'<p class="sub">{e(sub)}</p>' if sub else ''}</div>
+{metrics(d["metrics"])}
+</header>
+{route_svg(d["strip"], t["accent"], t["ink"], t["muted"])}
+<div class="split">
+<div class="card">{timeline(d["time"])}{warn}</div>
+<div class="side">{"".join(notes)}</div>
+</div>
 <footer class="ft"><span>{e(book["short"])}</span><span>{e(d["kicker"])}</span><span>{num:02d}</span></footer>
 </section>'''
 
@@ -219,6 +264,27 @@ def map_svg(nodes, segs, ice_pairs, accent, band, ink):
     parts.append(f'<text x="{W - 28}" y="22" text-anchor="middle" font-size="11" font-family="PingFang SC, sans-serif" fill="{ink}">北</text>')
     return f'<svg class="map" viewBox="0 0 {W} {H}" role="img">{"".join(parts)}</svg>'
 
+def day_rows(days, bar, klass):
+    rows = []
+    for i, d in enumerate(days):
+        code, _, when = d["kicker"].partition(" · ")
+        place = d["title"].split(" · ")[0]
+        value, unit = d["metrics"][0]
+        alt = d["metrics"][2][0]
+        if value == "0":
+            km = "当地"
+        elif "公里" in unit and str(alt).startswith("或"):
+            km = f"{value} {alt} 公里"
+        elif "公里" in unit:
+            km = f"{value} 公里"
+        else:
+            km = f"{value} {unit}"
+        color = bar[i % len(bar)]
+        rows.append(
+            f'<div class="srow"><i style="background:{color}"></i><b>{e(code)}</b><span>{e(when)}</span><em>{e(place)}</em><small>{e(km)}</small></div>'
+        )
+    return f'<div class="{klass}">{"".join(rows)}</div>'
+
 def cover(book):
     t = book["theme"]
     stats = "".join(
@@ -226,6 +292,7 @@ def cover(book):
     )
     bar = "".join("<i></i>" for _ in t["bar"])
     toc = "　".join(e(x) for x in book["toc"])
+    rows_html = day_rows(book["days"], t["bar"], "sched")
     return f'''<section class="sheet cover">
 <p class="kicker">FAMILY TRIP HANDBOOK · 2026 WINTER · 2026.12.10 核对</p>
 <h1>{e(book["title"])}</h1>
@@ -235,6 +302,7 @@ def cover(book):
 <div class="stats">{stats}</div>
 <div class="band"><b>三条前提</b>{e(book["premise"])}</div>
 <p class="meta">{e(book["meta"])}</p>
+{rows_html}
 <div class="spacer"></div>
 <p class="tocline">{toc}</p>
 </section>'''
@@ -281,7 +349,7 @@ def beihai():
     add(
         kicker="D1 · 12/19 周六",
         title="重庆城区 → 贵阳 · 纯过夜",
-        strip=["重庆城区", "G75", "遵义补电", "贵阳南"],
+        strip=["重庆城区", "G75", "239 km", "遵义补电", "142 km", "贵阳南"],
         metrics=[("381", "公里"), ("4 h 20", "净驾驶"), ("约 1100", "贵阳海拔 m")],
         time=[
             ("07:00", "家里煮面、换尿布。检查胎压、玻璃水、防滑链是否在车上。两位司机商量第一段谁开。"),
@@ -301,7 +369,7 @@ def beihai():
     add(
         kicker="D2 · 12/20 周日",
         title="贵阳 → 河池 · 过凝冻风险段",
-        strip=["贵阳", "都匀必充", "独山", "南丹", "河池"],
+        strip=["贵阳", "约 100 km", "都匀必充", "约 247 km", "河池"],
         metrics=[("338", "公里"), ("3 h 50", "净驾驶"), ("约 200", "河池海拔 m")],
         time=[
             ("07:30", "先看贵州交警和 12122，再决定 8:00 是否出发。贵阳预报是阴转雨夹雪。"),
@@ -320,7 +388,7 @@ def beihai():
     add(
         kicker="D3 · 12/21 周一",
         title="河池 → 北海银滩 · 只入住",
-        strip=["河池", "南宁必充", "钦州再补", "G75", "银滩"],
+        strip=["河池", "约 239 km", "南宁必充", "约 116 km", "钦州再补", "约 98 km", "银滩"],
         metrics=[("448", "公里"), ("5 h 10", "净驾驶"), ("约 20", "银滩海拔 m")],
         time=[
             ("07:30", "满电出发。两位司机按充电站换手。"),
@@ -389,7 +457,7 @@ def beihai():
     add(
         kicker="D7 · 12/25 周五",
         title="银滩 → 桂林 · 不走回头路",
-        strip=["北铁互通", "G7212", "贵港", "柳州", "G72", "桂林"],
+        strip=["北铁互通", "G7212", "217 km", "贵港", "173 km", "柳州", "G72", "166 km", "桂林"],
         metrics=[("556", "公里"), ("6 h 50", "净驾驶"), ("约 150", "桂林海拔 m")],
         time=[
             ("07:30", "从银滩北铁互通往北上 G7212 柳北高速。电没充满可推迟，不要晚于 8:30。"),
@@ -408,7 +476,7 @@ def beihai():
     add(
         kicker="D8 · 12/26 周六",
         title="桂林 → 酉阳 · 返程关键日",
-        strip=["桂林", "G65", "怀化", "渝湘复线", "酉阳"],
+        strip=["桂林", "G65", "331 km", "怀化", "渝湘复线", "243 km", "酉阳"],
         metrics=[("574", "公里"), ("6 h 40", "净驾驶"), ("约 660", "酉阳县城海拔 m")],
         time=[
             ("07:30", "出发前看湖南高速和重庆交警。桂林以北有雨夹雪管制，就住桂林。"),
@@ -573,6 +641,11 @@ def beihai():
 </ul></div></div>
 <p class="check">□ 12/17 重看贵州、湖南短期预报　□ G75 / G7212 空桩　□ 银滩酒店停车　□ 红树林当天是否开放　□ 防滑链在车上　□ 宝宝没有感冒</p>
 <p>里程是 2026-12-10 的路线测算，从重庆城区西侧算起。天气是中国天气网 15 天，同一天抓取：重庆 101040100，贵阳 101260101，河池 101301201，南宁 101300101，北海 101301301，柳州 101300301，桂林 101300501，怀化 101251201。查不到的空桩、票价、封路，标为待核验。公开版不写家庭住址。</p>"""))
+    bar = ["#1d7392", "#2a8fa3", "#3aa8a4", "#e2b15c", "#d39a45", "#c47d3a", "#3d6f90", "#4e5d86", "#6a4e6d"]
+    sched = "<h3>九日路线</h3>" + day_rows(days, bar, "daysheet")
+    preread += sched
+    ek, et, eb = tail[-1]
+    tail[-1] = (ek, et, eb + sched)
     return dict(
         title="北海 九日手册",
         short="北海九日手册",
@@ -585,7 +658,7 @@ def beihai():
         theme={
             "ink": "#10293a", "paper": "#f4f0e6", "gold": "#e2b15c", "accent": "#1d7392",
             "band": "#a33b32", "muted": "#5c6b76", "card": "#fffdf8", "rule": "#e4d9c6",
-            "bar": ["#1d7392", "#2a8fa3", "#3aa8a4", "#e2b15c", "#d39a45", "#c47d3a", "#3d6f90", "#4e5d86", "#6a4e6d"],
+            "bar": bar,
         },
         stats=[("9 天", "12/19–12/27"), ("2610 km", "来回自驾"), ("两位", "轮流驾驶"), ("3 天", "银滩可玩")],
         preread=preread, master=master, days=days, nodes=nodes, segs=segs, ice=ice, tail=tail,
@@ -598,7 +671,7 @@ def banna():
     add(
         kicker="D1 · 12/19 周六",
         title="重庆城区 → 贵阳 · 纯过夜",
-        strip=["重庆城区", "G75", "遵义补电", "贵阳南"],
+        strip=["重庆城区", "G75", "239 km", "遵义补电", "142 km", "贵阳南"],
         metrics=[("381", "公里"), ("4 h 20", "净驾驶"), ("约 1100", "贵阳海拔 m")],
         time=[
             ("07:00", "家里煮面、换尿布。胎压、玻璃水、防滑链。这一晚贵阳夜间 0℃，厚外套放在随手能拿到的地方。"),
@@ -616,7 +689,7 @@ def banna():
     add(
         kicker="D2 · 12/20 周日",
         title="贵阳 → 昆明 · 高原长日",
-        strip=["贵阳", "安顺后补电", "再补一次", "曲靖", "昆明南"],
+        strip=["贵阳", "93 km", "安顺后补电", "再补一次", "曲靖", "142 km", "昆明南"],
         metrics=[("516", "公里"), ("5 h 50", "净驾驶"), ("约 1890", "昆明海拔 m")],
         time=[
             ("07:00", "看贵州交警。贵阳预报阴转雨夹雪就先不要上 G60。确认开放再出发。"),
@@ -636,7 +709,7 @@ def banna():
     add(
         kicker="D3 · 12/21 周一",
         title="昆明 → 景洪 · 下到热谷",
-        strip=["昆明", "玉溪后补电", "元江必充", "普洱再确认", "景洪"],
+        strip=["昆明", "约 74 km", "玉溪后补电", "约 132 km", "元江必充", "约 216 km", "普洱再确认", "约 121 km", "景洪"],
         metrics=[("513", "公里"), ("5 h 50", "净驾驶"), ("约 550", "景洪海拔 m")],
         time=[
             ("07:30", "昆明满电出发，上 G8511 昆磨高速。"),
@@ -674,7 +747,7 @@ def banna():
     add(
         kicker="D5 · 12/23 周三",
         title="景洪 → 临沧 · 离开去程那条高速",
-        strip=["景洪", "勐海", "澜沧补电", "临沧"],
+        strip=["景洪", "约 51 km", "勐海", "约 113 km", "澜沧补电", "约 229 km", "临沧"],
         metrics=[("391", "公里"), ("4 h 55", "净驾驶"), ("约 1460", "临沧海拔 m")],
         time=[
             ("07:30", "景洪满电出发，先上景洪到勐海的高速。导航若指向绕回普洱，改道。"),
@@ -692,7 +765,7 @@ def banna():
     add(
         kicker="D6 · 12/24 周四",
         title="临沧 → 大理 · 未通车的那一段",
-        strip=["临沧", "G214", "南涧上高速", "大理下关"],
+        strip=["临沧", "G214", "约 187 km", "南涧上高速", "约 84 km", "大理下关"],
         metrics=[("278", "公里"), ("3 h 20", "净驾驶"), ("约 1980", "下关海拔 m")],
         time=[
             ("07:30", "看云雾和 12122 再出发。这段白天走完，不赶夜路。"),
@@ -710,7 +783,7 @@ def banna():
     add(
         kicker="D7 · 12/25 周五",
         title="大理 → 西昌 · 攀枝花必充",
-        strip=["大理下关", "中途补电", "攀枝花", "西昌"],
+        strip=["大理下关", "251 km", "攀枝花", "204 km", "西昌"],
         metrics=[("455", "公里"), ("5 h 15", "净驾驶"), ("约 1540", "西昌海拔 m")],
         time=[
             ("07:30", "下关满电上高速。看四川方向有没有管制。"),
@@ -746,7 +819,7 @@ def banna():
     add(
         kicker="D9 · 12/27 周日",
         title="宜宾 → 重庆城区",
-        strip=["宜宾", "G85", "泸州可补", "重庆城区"],
+        strip=["宜宾", "G85", "泸州可补", "248 km", "重庆城区"],
         metrics=[("248", "公里"), ("2 h 55", "净驾驶"), ("下午", "到家")],
         time=[
             ("08:30", "宜宾出发。电量不到 70%，先补到 85% 再走。"),
@@ -900,6 +973,11 @@ def banna():
 </ul></div></div>
 <p class="check">□ 12/17 贵阳短期预报　□ 12/23 早 G214 雾　□ 12/26 早西昌以北　□ 沿途县城空桩　□ 植物园西门停车　□ 宝宝没有发热</p>
 <p>里程是 2026-12-10 的路线测算，从重庆城区西侧算起。景洪到临沧 391 公里、临沧到大理 278 公里、大理经攀枝花到西昌 455 公里、西昌到宜宾 400 公里、宜宾到重庆城区 248 公里。孟勐高速、大临高速云县至南涧段，截至这一天未按通车排进行程。天气来自中国天气网同一天抓取：景洪 101291601，昆明 101290101，贵阳 101260101，临沧 101291101，大理 101290201，攀枝花 101270201，凉山 101271601，宜宾 101271101，毕节 101260701。25–27 日超出 15 天页，当天雨雪待定。空桩、封路、车费是否免，待核验。公开版只写重庆城区。</p>"""))
+    bar = ["#2c6b4a", "#3d7d52", "#6d8f45", "#d08a3a", "#3e7268", "#3a6278", "#3e5670", "#4a4e68", "#6a5348"]
+    sched = "<h3>九日路线</h3>" + day_rows(days, bar, "daysheet")
+    preread += sched
+    ek, et, eb = tail[-1]
+    tail[-1] = (ek, et, eb + sched)
     return dict(
         title="西双版纳 九日手册",
         short="西双版纳九日手册",
@@ -912,7 +990,7 @@ def banna():
         theme={
             "ink": "#162824", "paper": "#f3efe4", "gold": "#d7a15a", "accent": "#2c6b4a",
             "band": "#8d4034", "muted": "#5c675f", "card": "#fffdf8", "rule": "#e3d9c6",
-            "bar": ["#2c6b4a", "#3d7d52", "#6d8f45", "#d08a3a", "#3e7268", "#3a6278", "#3e5670", "#4a4e68", "#6a5348"],
+            "bar": bar,
         },
         stats=[("9 天", "12/19–12/27"), ("3316 km", "含植物园来回"), ("约 1980 m", "大理只住一夜"), ("26/14℃", "景洪 22 日趋势")],
         preread=preread, master=master, days=days, nodes=nodes, segs=segs, ice=ice, tail=tail,
